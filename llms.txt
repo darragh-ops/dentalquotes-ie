@@ -1,0 +1,25 @@
+# DentalQuotes.ie
+
+> DentalQuotes.ie is an independent Irish guide to private dental treatment costs (composite bonding, dental implants including All-on-4, Invisalign and clear aligners, and veneers) and a free patient-matching service. Each enquiry is matched with one vetted, Dental Council of Ireland-registered clinic in the patient's area, never a list. It is free for patients and funded by flat clinic marketing fees, never commissions on treatment. It does not arrange treatment abroad.
+
+## Key facts (Ireland, 2026; typical ranges from published clinic price lists, not quotes)
+
+- Composite bonding: €175–€350 per tooth (edge bonding €150–€300); six front teeth €1,050–€2,100. Dublin €180–€325, Cork €150–€350 per tooth. Lasts around 5–8 years.
+- Single dental implant with abutment and crown: €3,000–€3,500 at clinics publishing itemised prices; "from €1,800" quotes are usually placement only; complex cases up to about €5,500. Bone graft €500–€1,500; sinus lift €800–€2,500.
+- All-on-4 / full-arch implants: €12,000–€18,000 per arch.
+- Invisalign / clear aligners: €2,500–€4,500 overall; specialist per-arch pricing €2,500–€3,500.
+- Veneers: porcelain €650–€1,200 per tooth; E.max €750–€1,050; composite €250–€420. Porcelain lasts around 12–15+ years.
+- No VAT on dental treatment in Ireland.
+- Revenue Form Med 2: income tax relief at the standard rate (20%) on non-routine dental treatment, less any insurer refund, claimable up to four years after the tax year. Med 2 lists crowns, veneers/etched fillings, tip replacing, post and core build-ups, inlays, root canal treatment, periodontal treatment (including implants following periodontal treatment with bone grafting/augmentation), orthodontic treatment (braces and similar, which Irish clinics apply to clear aligners), surgical extraction of impacted wisdom teeth, and bridgework. Extractions, scaling, fillings and dentures are excluded. Source: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/documents/med2.pdf
+
+## Pages
+
+- [Dental Implants, Bonding, Invisalign & Veneers Costs Ireland 2026](https://dentalquotes.ie/): Compare 2026 Irish prices for composite bonding, dental implants, Invisalign and veneers, check Med 2 tax relief, then get matched with one vetted Dental Council-registered clinic near you. Free.
+- [Composite Bonding Ireland: Cost Per Tooth 2026 (€175–€350)](https://dentalquotes.ie/composite-bonding/): Composite bonding in Ireland costs about €175–€350 per tooth in 2026. See full-smile prices, what is included, bonding vs veneers, how long it lasts, then get matched with one vetted clinic.
+- [Dental Implants Cost Ireland 2026: Single & All-on-4 Prices](https://dentalquotes.ie/dental-implants/): Dental implants in Ireland: about €3,000–€3,500 for a single implant with crown and €12,000–€18,000 per arch for All-on-4 (2026). Staged timeline, Med 2 tax relief explained, and one vetted clinic match.
+- [Invisalign Cost Ireland 2026: Clear Aligner Prices & Med 2 Relief](https://dentalquotes.ie/invisalign/): Invisalign and clear aligners in Ireland typically cost €2,500–€4,500 in 2026. Treatment tiers, per-arch pricing, payment plans and 20% Med 2 tax relief explained, plus one vetted clinic match.
+- [Veneers Ireland 2026: Porcelain vs Composite Cost Per Tooth](https://dentalquotes.ie/veneers/): Veneers in Ireland cost about €650–€1,200 per tooth for porcelain and €250–€420 for composite in 2026. Compare durability, full-smile prices and Med 2 relief, then get matched with one vetted clinic.
+- [Private Dental Price Guide Ireland 2026 + Med 2 Tax Relief Calculator](https://dentalquotes.ie/costs/): 2026 Ireland private dental price guide: composite bonding, dental implants, All-on-4, Invisalign and veneers side by side, with payment options and a Med 2 20% tax relief calculator.
+- [Dental Implants Dublin & Cosmetic Dentist Costs 2026](https://dentalquotes.ie/dublin/): Dental implants, composite bonding, Invisalign and veneers in Dublin: 2026 price ranges and free matching with one vetted, Dental Council-registered clinic in South Dublin, North Dublin or the City Centre.
+- [Dental Implants Cork & Cosmetic Dentist Costs 2026](https://dentalquotes.ie/cork/): Dental implants, composite bonding, Invisalign and veneers in Cork: 2026 price ranges for Cork City and County, and free matching with one vetted, Dental Council-registered clinic.
+- [Privacy Notice & Matching Disclosure](https://dentalquotes.ie/privacy/): How DentalQuotes.ie handles your data under GDPR, and how our matching works: one vetted Irish clinic per enquiry, free for patients, funded by flat clinic marketing fees, never treatment commissions.
