@@ -13,6 +13,8 @@ type Treatment = {
   med2: Kind;
   med2Text: string;
   note: string;
+  guide: string;
+  guideName: string;
 };
 
 const euro = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -20,12 +22,12 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 // Typical ranges from published Irish clinic price lists (December 2026). Same figures as the price tables.
 const TREATMENTS: Treatment[] = [
-  { id: "bonding", quiz: "bonding", label: "Composite bonding", unitLabel: (n) => plural(n, "tooth", "teeth"), low: 175, high: 350, counts: [1, 2, 4, 6, 8, 10], defaultCount: 6, med2: "cosmetic", med2Text: "Usually treated as cosmetic, so do not count on Med 2 relief. Your dentist decides what, if anything, can be certified.", note: "Per tooth €175–€350. Edge bonding is often a little less (€150–€300 a tooth)." },
-  { id: "implants", quiz: "implants", label: "Dental implants (with crown)", unitLabel: (n) => plural(n, "implant", "implants"), low: 3000, high: 3500, counts: [1, 2, 3], defaultCount: 1, med2: "depends", med2Text: "Depends on the case. Crowns are listed on Med 2, and implants in specific cases (after periodontal treatment with bone grafting). Ask what your dentist can certify.", note: "Per implant with abutment and crown €3,000–€3,500. Bone graft (€500–€1,500) or sinus lift (€800–€2,500) extra if needed. Several implants are sometimes planned as a bridge and quoted differently." },
-  { id: "fullarch", quiz: "fullarch", label: "All-on-4 full arch", unitLabel: (n) => plural(n, "arch", "arches"), low: 12000, high: 18000, counts: [1, 2], defaultCount: 1, med2: "depends", med2Text: "Depends on the case. Ask your dentist what can be certified on Form Med 2.", note: "Per arch €12,000–€18,000 for a fixed bridge on four implants. Each arch is quoted individually." },
-  { id: "aligners", quiz: "aligners", label: "Invisalign / clear aligners", unitLabel: () => "full case", low: 2500, high: 4500, counts: [1], defaultCount: 1, med2: "yes", med2Text: "Orthodontic treatment is listed on Form Med 2, and Irish clinics certify clear aligners under it.", note: "Per case €2,500–€4,500, depending on complexity. Some clinics price per arch (€2,500–€3,500)." },
-  { id: "veneers", quiz: "veneers", label: "Porcelain veneers", unitLabel: (n) => plural(n, "tooth", "teeth"), low: 650, high: 1200, counts: [1, 2, 4, 6, 8, 10], defaultCount: 6, med2: "yes", med2Text: "Veneers are listed on Form Med 2, so relief applies to the certified amount your insurer did not refund.", note: "Per tooth €650–€1,200 for lab-made porcelain or E.max, over two or more visits." },
-  { id: "cveneers", quiz: "veneers", label: "Composite veneers", unitLabel: (n) => plural(n, "tooth", "teeth"), low: 250, high: 420, counts: [1, 2, 4, 6, 8, 10], defaultCount: 6, med2: "depends", med2Text: "Veneers are listed on Form Med 2, but whether composite work is certified as a veneer is your dentist's call. Ask before you count on it.", note: "Per tooth €250–€420, usually in one visit." },
+  { id: "bonding", quiz: "bonding", label: "Composite bonding", unitLabel: (n) => plural(n, "tooth", "teeth"), low: 175, high: 350, counts: [1, 2, 4, 6, 8, 10], defaultCount: 6, med2: "cosmetic", med2Text: "Usually treated as cosmetic, so do not count on Med 2 relief. Your dentist decides what, if anything, can be certified.", note: "Per tooth €175–€350. Edge bonding is often a little less (€150–€300 a tooth).", guide: "/composite-bonding/", guideName: "composite bonding" },
+  { id: "implants", quiz: "implants", label: "Dental implants (with crown)", unitLabel: (n) => plural(n, "implant", "implants"), low: 3000, high: 3500, counts: [1, 2, 3], defaultCount: 1, med2: "depends", med2Text: "Depends on the case. Crowns are listed on Med 2, and implants in specific cases (after periodontal treatment with bone grafting). Ask what your dentist can certify.", note: "Per implant with abutment and crown €3,000–€3,500. Bone graft (€500–€1,500) or sinus lift (€800–€2,500) extra if needed. Several implants are sometimes planned as a bridge and quoted differently.", guide: "/dental-implants/", guideName: "dental implants" },
+  { id: "fullarch", quiz: "fullarch", label: "All-on-4 full arch", unitLabel: (n) => plural(n, "arch", "arches"), low: 12000, high: 18000, counts: [1, 2], defaultCount: 1, med2: "depends", med2Text: "Depends on the case. Ask your dentist what can be certified on Form Med 2.", note: "Per arch €12,000–€18,000 for a fixed bridge on four implants. Each arch is quoted individually.", guide: "/dental-implants/#full-arch", guideName: "dental implants and All-on-4" },
+  { id: "aligners", quiz: "aligners", label: "Invisalign / clear aligners", unitLabel: () => "full case", low: 2500, high: 4500, counts: [1], defaultCount: 1, med2: "yes", med2Text: "Orthodontic treatment is listed on Form Med 2, and Irish clinics certify clear aligners under it.", note: "Per case €2,500–€4,500, depending on complexity. Some clinics price per arch (€2,500–€3,500).", guide: "/invisalign/", guideName: "Invisalign and clear aligners" },
+  { id: "veneers", quiz: "veneers", label: "Porcelain veneers", unitLabel: (n) => plural(n, "tooth", "teeth"), low: 650, high: 1200, counts: [1, 2, 4, 6, 8, 10], defaultCount: 6, med2: "yes", med2Text: "Veneers are listed on Form Med 2, so relief applies to the certified amount your insurer did not refund.", note: "Per tooth €650–€1,200 for lab-made porcelain or E.max, over two or more visits.", guide: "/veneers/", guideName: "veneers" },
+  { id: "cveneers", quiz: "veneers", label: "Composite veneers", unitLabel: (n) => plural(n, "tooth", "teeth"), low: 250, high: 420, counts: [1, 2, 4, 6, 8, 10], defaultCount: 6, med2: "depends", med2Text: "Veneers are listed on Form Med 2, but whether composite work is certified as a veneer is your dentist's call. Ask before you count on it.", note: "Per tooth €250–€420, usually in one visit.", guide: "/veneers/", guideName: "veneers" },
 ];
 
 const BADGE: Record<Kind, string> = { yes: "On Form Med 2", depends: "Med 2: depends on the case", cosmetic: "Usually cosmetic" };
@@ -39,6 +41,7 @@ export function PriceEstimator({ defaultTreatment }: { defaultTreatment?: string
   const n = t.counts.includes(count) ? count : t.defaultCount;
   const low = t.low * n;
   const high = t.high * n;
+  const onGuide = typeof window !== "undefined" && window.location.pathname === t.guide.split("#")[0];
 
   function pick(next: string) {
     const nt = TREATMENTS.find((x) => x.id === next) ?? TREATMENTS[0];
@@ -98,9 +101,11 @@ export function PriceEstimator({ defaultTreatment }: { defaultTreatment?: string
           </div>
         </dl>
         <p className="dq-est-med2">{t.med2Text}</p>
-        <button type="button" className="dq-next" data-preset-treatment={t.quiz}>
-          Get matched for {t.label.toLowerCase().replace(" (with crown)", "")}
-        </button>
+        {onGuide ? null : (
+          <a className="dq-est-link" href={t.guide}>
+            Read the full {t.guideName} guide →
+          </a>
+        )}
         <p className="dq-est-fine">
           An estimate from typical published prices, not a quote. The monthly figure is the range divided by the months,
           before any deposit or interest; clinic payment plans vary. Relief assumes no insurer refund and is not tax advice.

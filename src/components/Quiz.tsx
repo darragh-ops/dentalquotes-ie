@@ -272,7 +272,7 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref }: Props) 
       )}
 
       <p className="dq-disclosure">
-        DentalQuotes.ie is an independent patient-matching and marketing service. We pass your enquiry to{" "}
+        DentalQuotes.ie is an independent guide with an optional introduction service. We pass your enquiry to{" "}
         <strong>one</strong> vetted, Dental Council–registered clinic in your area, never to five. It is free for
         patients. Clinics pay us a flat marketing fee, never a commission on your treatment.{" "}
         <a href={privacyHref}>Privacy &amp; disclosure</a>

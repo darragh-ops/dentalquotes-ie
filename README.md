@@ -1,6 +1,6 @@
 # dentalquotes.ie
 
-Independent Irish guide to private dental costs (composite bonding, dental implants, Invisalign, veneers) with a 6-step patient qualification quiz that matches each enquiry with one vetted local clinic.
+Independent, information-first Irish guide to private dental costs (composite bonding, dental implants, Invisalign, veneers). An optional 6-step quote request at the bottom of each page introduces patients who ask to one local clinic.
 
 - Static pre-rendered pages: `scripts/build-site.ts` writes every route into `dist/`.
 - Quiz and Med 2 calculator: React islands in `src/components/`, bundled by Vite to `dist/assets/app.js`.

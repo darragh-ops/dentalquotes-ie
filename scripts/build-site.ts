@@ -40,7 +40,7 @@ function orgJson() {
     logo: `${site}/icon.svg`,
     email: CONTACT_EMAIL,
     description:
-      "Independent Irish guide to private dental treatment costs and a free patient-matching service that introduces each enquiry to one vetted, Dental Council-registered clinic in the patient's area.",
+      "Independent Irish guide to private dental treatment costs, with an optional free service that introduces patients who ask to one Dental Council-registered clinic in their area.",
     areaServed: { "@type": "Country", name: "Ireland" },
   };
 }
@@ -118,18 +118,17 @@ function layout(page: PageDef, depth: number): string {
     <div class="wrap header-inner">
       <a class="brand" href="${p || "./"}">${logo}<strong>DentalQuotes<span>.ie</span></strong></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="${p}composite-bonding/">Bonding</a>
+        <a href="${p}costs/">Price guide</a>
+        <a href="${p}composite-bonding/">Composite bonding</a>
         <a href="${p}dental-implants/">Implants</a>
         <a href="${p}invisalign/">Invisalign</a>
         <a href="${p}veneers/">Veneers</a>
-        <a href="${p}costs/">Price guide</a>
         <a href="${p}dublin/">Dublin</a>
         <a href="${p}cork/">Cork</a>
-        <a class="nav-cta" href="${page.path === "privacy/" || page.path === "404.html" ? (p || "./") + "#quiz" : "#quiz"}">Get matched</a>
+        <a class="nav-quiet" href="${page.path === "privacy/" || page.path === "404.html" ? (p || "./") + "#request-quote" : "#request-quote"}">Request a quote</a>
       </nav>
     </div>
   </header>
-  <p class="notice"><span class="wrap" style="display:block">Independent guide &amp; patient-matching service. Free for patients. One Dental Council&#8209;registered clinic per enquiry, never a list.</span></p>
   <main>
 ${page.body(p)}
   </main>
@@ -138,7 +137,7 @@ ${page.body(p)}
       <div class="footer-grid">
         <div>
           <h4>DentalQuotes.ie</h4>
-          <p>An independent Irish guide to private dental costs. We match each enquiry with one vetted, Dental Council&#8209;registered clinic in the patient's area. Patients pay nothing; clinics pay a flat marketing fee, never a commission on treatment.</p>
+          <p>An independent Irish guide to what private dental treatment costs. The guide is free to read. If you ask us to, we introduce you to one Dental Council&#8209;registered clinic in your area; clinics pay a flat marketing fee for introductions, never a commission on treatment.</p>
         </div>
         <div>
           <h4>Treatment guides</h4>
@@ -163,7 +162,6 @@ ${page.body(p)}
       <p class="footer-small">General information only, not dental, medical or tax advice. Prices are typical ranges from published Irish clinic price lists (${updated}); your clinic gives you its own written quote after an examination. We do not arrange treatment abroad. © 2026 DentalQuotes.ie</p>
     </div>
   </footer>
-  <a class="mobile-cta" href="${page.path === "privacy/" || page.path === "404.html" ? (p || "./") + "#quiz" : "#quiz"}" data-mobile-cta><span>Get matched with one clinic</span><small>Free · 1 min</small></a>
   <script type="module" src="${p}assets/app.js"><\/script>
 </body>
 </html>
@@ -176,15 +174,25 @@ function crumbs(p: string, items: Crumb[]): string {
     .join(" › ")}</nav>`;
 }
 
-function quiz(p: string, opts: { treatment?: string; location?: string; heading?: string; intro?: string } = {}): string {
-  return `<div class="quiz-card" id="quiz">
-  <h2>${opts.heading ?? "Get matched with one vetted clinic"}</h2>
-  <p>${opts.intro ?? "Six quick questions, about a minute. Free, no obligation."}</p>
-  <ul class="quiz-trust"><li>Free</li><li>1 clinic, not 5</li><li>About 60 seconds</li></ul>
-  <div data-dq-quiz data-treatment="${opts.treatment ?? ""}" data-location="${opts.location ?? ""}" data-privacy="${p}privacy/">
-    <noscript><p class="quiz-fallback">The matching quiz needs JavaScript. Please enable it to send an enquiry.</p></noscript>
+function quiz(p: string, opts: { treatment?: string; location?: string; where?: string } = {}): string {
+  return `<section class="section section-quote" id="request-quote">
+  <div class="wrap quote-grid">
+    <div class="quote-intro">
+      <p class="eyebrow">Optional</p>
+      <h2>Prefer not to ring around clinics yourself?</h2>
+      <p>This guide is free to read whether you use our introduction service or contact a clinic directly. If you'd like a written quote from a Dental Council&#8209;registered clinic ${opts.where ?? "in your area"}, you can share a few details below. We introduce you to one local clinic, never a list of five, and never take a commission on your treatment.</p>
+      <h3>How the introduction works</h3>
+      ${howMatching}
+      <p class="quote-small">Clinics pay us a flat marketing fee for introductions, which keeps this guide free. Your details go only to the one clinic, and only with your consent. <a href="${p}privacy/">Privacy &amp; disclosure</a></p>
+    </div>
+    <div class="quiz-card" id="quiz">
+      <p class="quiz-head">Request a written quote</p>
+      <div data-dq-quiz data-treatment="${opts.treatment ?? ""}" data-location="${opts.location ?? ""}" data-privacy="${p}privacy/">
+        <noscript><p class="quiz-fallback">This form needs JavaScript. You can also contact any clinic directly.</p></noscript>
+      </div>
+    </div>
   </div>
-</div>`;
+</section>`;
 }
 
 function table(head: string[], rows: string[][], note?: string): string {
@@ -199,19 +207,16 @@ function faqSection(faqs: Faq[], title = "Questions people ask"): string {
     .join("")}</div></section>`;
 }
 
-function ctaBand(text = "Tell us what you need and we will introduce you to one vetted clinic near you."): string {
-  return `<section class="cta-band"><div class="wrap"><h2>Ready to talk to a clinic?</h2><p>${text}</p><a class="button" href="#quiz">Start the 1-minute quiz</a></div></section>`;
-}
 
 function sources(extra = ""): string {
   return `<section class="section"><div class="wrap narrow sources"><h2 style="font-size:1.2rem">Sources and how we price</h2><p>Price ranges are compiled from the published price pages of private dental clinics in Dublin and Cork, checked in ${updated}. They are typical ranges, not quotes. Tax relief information is from Revenue's <a href="${REVENUE_MED2}" rel="noopener">Form Med 2</a> and <a href="${REVENUE_HEALTH}" rel="noopener">health expenses guidance</a>. You can check any dentist on the <a href="${DENTAL_COUNCIL}" rel="noopener">Dental Council of Ireland</a> register. ${extra}</p></div></section>`;
 }
 
-const howMatching = `<ol class="steps timeline">
-  <li><strong>You answer six questions</strong>Treatment, what you want to fix, where you are, how you would like to pay and when.</li>
-  <li><strong>We check the fit</strong>We read every enquiry and may contact you once to confirm the details before anything is shared.</li>
-  <li><strong>One clinic, not five</strong>Your enquiry goes to a single vetted, Dental Council&#8209;registered clinic covering your area. Your phone does not ring off the hook.</li>
-  <li><strong>The clinic gives you a written quote</strong>After an examination, the clinic explains your options and price. Booking is your decision.</li>
+const howMatching = `<ol class="quiet-steps">
+  <li><strong>You share a few details.</strong> Treatment, what you want to fix, roughly where you are, and your timing. About a minute.</li>
+  <li><strong>We read it.</strong> We may contact you once to confirm the details before anything is shared.</li>
+  <li><strong>One clinic, not five.</strong> Your enquiry goes to a single Dental Council&#8209;registered clinic covering your area.</li>
+  <li><strong>The clinic examines you and gives a written quote.</strong> Whether you book is entirely your decision.</li>
 </ol>`;
 
 function med2Box(p: string, focus: string): string {
@@ -228,50 +233,8 @@ const MED2_LIST = "Form Med 2 lists crowns, veneers and etched fillings, tip rep
 
 const check = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-function trustRow(): string {
-  return `<ul class="trust-row">
-  <li>${check}Dental Council&#8209;registered clinics only</li>
-  <li>${check}One clinic per enquiry, not five</li>
-  <li>${check}Free for patients, no obligation</li>
-  <li>${check}Irish clinics only, no dental tourism</li>
-</ul>`;
-}
 
-type Tile = { id: string; name: string; price: string; unit: string };
-const TILES: Tile[] = [
-  { id: "bonding", name: "Composite bonding", price: "€175–€350", unit: "per tooth" },
-  { id: "implants", name: "Dental implant", price: "€3,000–€3,500", unit: "with crown" },
-  { id: "fullarch", name: "All-on-4 full arch", price: "€12k–€18k", unit: "per arch" },
-  { id: "aligners", name: "Invisalign / aligners", price: "€2,500–€4,500", unit: "per case" },
-  { id: "veneers", name: "Porcelain veneers", price: "€650–€1,200", unit: "per tooth" },
-  { id: "unsure", name: "Not sure yet", price: "Help me choose", unit: "free" },
-];
 
-function treatmentTiles(label = "Start with a treatment"): string {
-  return `<div class="picker">
-  <p class="picker-label">${label}<span>Typical 2026 Irish prices · tap to start</span></p>
-  <div class="tiles">${TILES.map(
-    (t) => `<button type="button" class="tile${t.id === "unsure" ? " tile--ghost" : ""}" data-preset-treatment="${t.id}"><span class="tile-name">${t.name}</span><span class="tile-price">${t.price}</span><span class="tile-unit">${t.unit}</span></button>`,
-  ).join("")}</div>
-</div>`;
-}
-
-type Pill = { id: string; name: string };
-const COUNTY_PILLS: Pill[] = [
-  { id: "dublin-south", name: "Dublin South" },
-  { id: "dublin-north", name: "Dublin North" },
-  { id: "dublin-city", name: "Dublin City" },
-  { id: "cork", name: "Cork" },
-  { id: "galway", name: "Galway" },
-  { id: "limerick", name: "Limerick" },
-  { id: "kildare-wicklow-meath", name: "Kildare · Wicklow · Meath" },
-  { id: "other", name: "Elsewhere" },
-];
-function locationPills(pills: Pill[] = COUNTY_PILLS, label = "Where are you?"): string {
-  return `<div class="pills" role="group" aria-label="${label}"><span class="pills-label">${label}</span>${pills
-    .map((c) => `<button type="button" class="pill" data-preset-location="${c.id}">${c.name}</button>`)
-    .join("")}</div>`;
-}
 
 function priceStat(o: { figure: string; unit: string; detail: string; med2: string; kind: "yes" | "depends" | "cosmetic" }): string {
   return `<div class="price-stat">
@@ -305,92 +268,132 @@ const askList = `<ul class="checklist">
 
 // ---------- PAGES ----------
 const homeFaqs: Faq[] = [
-  { q: "Is DentalQuotes.ie a dental clinic?", a: "No. We are an independent guide and patient-matching service. We do not examine patients or provide treatment. We introduce your enquiry to one vetted, Dental Council-registered clinic in your area, and that clinic examines you and gives you its own written quote." },
-  { q: "Does it cost anything to use?", a: "No. The service is free for patients. Partner clinics pay us a flat marketing fee for introductions. We never take a percentage or commission on your treatment, so the price you pay the clinic is the clinic's normal price." },
-  { q: "How many clinics will contact me?", a: "One. Your details go to a single clinic covering your area, never a list of five or more. If that clinic is not the right fit, tell us and we can suggest another, one at a time." },
-  { q: "How much do dental implants cost in Ireland?", a: "Clinics that publish itemised prices typically quote about €3,000 to €3,500 for a single implant with its abutment and crown. Headline prices from about €1,800 are often for the implant placement only. A fixed full arch on four implants (All-on-4) is commonly quoted at €12,000 to €18,000 per arch." },
+  { q: "How much does private dental treatment cost in Ireland?", a: "Typical 2026 ranges from Irish clinics that publish prices: composite bonding €175–€350 per tooth, a single dental implant with crown €3,000–€3,500, a fixed full arch (All-on-4) €12,000–€18,000 per arch, Invisalign or clear aligners €2,500–€4,500 per case, and porcelain veneers €650–€1,200 per tooth. Always check what a quote includes." },
   { q: "Can I claim tax back on dental treatment?", a: "Often, yes. Revenue gives 20% income tax relief on non-routine dental treatment listed on Form Med 2, such as crowns, veneers, orthodontic treatment (including clear aligners) and bridgework. Your dentist signs the Med 2 and you claim through myAccount. Routine work such as fillings, scaling, extractions and dentures does not qualify." },
-  { q: "Do you arrange treatment abroad?", a: "No. We only work with clinics in Ireland that are registered with the Dental Council of Ireland, so aftercare is local if you need it." },
+  { q: "Why is one clinic's implant price so much lower than another's?", a: "Usually because the quotes cover different things. A 'from €1,800' implant price is often the implant placement only, while an itemised all-in price of €3,000–€3,500 includes the abutment and crown. Scans, bone grafting or a sinus lift can be extra. Ask for an itemised written quote." },
+  { q: "Is DentalQuotes.ie a dental clinic?", a: "No. It is an independent guide to private dental costs. We do not examine patients or provide treatment. If you ask us to, we introduce you to one Dental Council-registered clinic in your area, and that clinic examines you and gives you its own written quote." },
+  { q: "How is the guide paid for?", a: "Partner clinics pay us a flat marketing fee when we introduce a patient who asked to be introduced. We never take a percentage or commission on your treatment, so the price you pay is the clinic's normal price. Reading the guide costs nothing and you never have to use the introduction service." },
+  { q: "Do you arrange treatment abroad?", a: "No. We only cover clinics in Ireland that are registered with the Dental Council of Ireland, so aftercare is local if you need it." },
 ];
+
+type Guide = { href: string; name: string; price: string; unit: string; lasts: string; good: string; watch: string; summary: string };
+const GUIDES: Guide[] = [
+  { href: "composite-bonding/", name: "Composite bonding", price: "€175–€350", unit: "per tooth", lasts: "Around 5–8 years with care", good: "Usually one visit, with little or no drilling of the natural tooth", watch: "Composite can chip and stain, and it does not whiten", summary: "Tooth-coloured resin shaped onto chipped, gapped or uneven front teeth." },
+  { href: "dental-implants/", name: "Dental implants", price: "€3,000–€3,500", unit: "single implant with crown", lasts: "The implant can last many years; crowns may need replacing over time", good: "Replaces a missing tooth without grinding down the teeth either side", watch: "'From €1,800' prices are often placement only; grafting adds cost and months", summary: "A titanium post, abutment and crown replacing a missing tooth, or four implants carrying a full arch." },
+  { href: "invisalign/", name: "Invisalign &amp; clear aligners", price: "€2,500–€4,500", unit: "per case", lasts: "Results depend on wearing retainers long-term", good: "Listed on Form Med 2 as orthodontic treatment, so 20% relief usually applies", watch: "Check how many refinements and which retainers the price includes", summary: "Removable clear trays that move teeth gradually, usually over several months." },
+  { href: "veneers/", name: "Veneers", price: "€650–€1,200", unit: "porcelain, per tooth", lasts: "Porcelain usually outlasts composite", good: "Durable, stain-resistant colour and shape; veneers are listed on Med 2", watch: "Porcelain usually means removing some enamel, so it is not easily reversed", summary: "Thin porcelain or composite facings bonded over the front of teeth. Composite veneers €250–€420 a tooth." },
+];
+function guideCards(p: string): string {
+  return `<div class="guides">${GUIDES.map((g) => `<article class="guide">
+  <p class="guide-price">${g.price} <small>${g.unit}</small></p>
+  <h3><a href="${p}${g.href}">${g.name}</a></h3>
+  <p class="guide-summary">${g.summary}</p>
+  <dl class="guide-facts">
+    <div><dt>How long it lasts</dt><dd>${g.lasts}</dd></div>
+    <div><dt>In its favour</dt><dd>${g.good}</dd></div>
+    <div><dt>Worth knowing</dt><dd>${g.watch}</dd></div>
+  </dl>
+  <a class="guide-link" href="${p}${g.href}">Read the full guide →</a>
+</article>`).join("")}</div>`;
+}
 
 const home: PageDef = {
   path: "",
-  title: "Dental Implants, Bonding, Invisalign & Veneers Costs Ireland 2026 | DentalQuotes.ie",
+  title: "Private Dental Costs Ireland 2026: Implants, Bonding, Invisalign, Veneers | DentalQuotes.ie",
   description:
-    "Compare 2026 Irish prices for composite bonding, dental implants, Invisalign and veneers, check Med 2 tax relief, then get matched with one vetted Dental Council-registered clinic near you. Free.",
+    "Independent 2026 guide to what composite bonding, dental implants, Invisalign and veneers cost in Ireland, what quotes include, hidden extras, and how Revenue Med 2 tax relief works.",
   crumbs: [{ name: "Home", path: "" }],
   faqs: homeFaqs,
   body: (p) => `
-<section class="hero">
+<section class="hero hero--home">
   <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Independent Irish dental cost guide <span class="chip">Prices checked ${updated}</span></p>
-      <h1>What private dental treatment costs in Ireland. Then one good clinic, not five.</h1>
-      <p class="lede">Plain 2026 prices for composite bonding, implants, Invisalign and veneers, what 20% Med 2 tax relief takes off, and an introduction to <strong>one</strong> vetted, Dental Council&#8209;registered clinic near you.</p>
-      ${trustRow()}
-      ${treatmentTiles()}
-      ${locationPills()}
+    <div class="hero-copy">
+      <p class="eyebrow">Independent Irish dental price guide · Updated ${updated}</p>
+      <h1>What private dental treatment actually costs in Ireland</h1>
+      <p class="lede">Clear 2026 price ranges from Irish clinics that publish their prices, for composite bonding, dental implants, Invisalign and veneers. We set out what a quote usually includes and the extras that often are not (scans, retainers, crowns, bone grafts), how Revenue's Form Med 2 20% tax relief actually works, and plain-English guides to comparing clinics.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#price-table">Jump to 2026 price table</a>
+        <a href="#estimate">Estimate your cost</a>
+        <a href="#med2">Med 2 tax relief rules</a>
+      </nav>
+      <p class="hero-note">Written for patients. No sign-up needed to read anything on this site.</p>
     </div>
-    ${quiz(p)}
+    <figure class="hero-figure">
+      <img src="${p}images/consultation-room.jpg" alt="A calm, sunlit dental consultation room" width="1280" height="720" fetchpriority="high">
+      <figcaption>Prices are compiled from Irish clinics' own published price lists and checked in ${updated}. Your clinic's written quote after an examination is what counts.</figcaption>
+    </figure>
   </div>
 </section>
-${estimator("bonding")}
-<section class="section" id="costs">
+<section class="section" id="price-table">
   <div class="wrap">
-    <p class="eyebrow">2026 price summary</p>
-    <h2>What private dental treatment costs in Ireland</h2>
-    <p class="lede">Typical ranges from Irish clinics that publish their prices. There is no VAT on dental treatment. Always ask what a quote includes.</p>
+    <p class="eyebrow">2026 price table</p>
+    <h2>Private dental prices in Ireland, 2026</h2>
+    <p class="lede">Typical ranges from Irish clinics that publish their prices. There is no VAT on dental treatment. The biggest differences between quotes usually come from what is, and is not, included.</p>
     ${table(
-      ["Treatment", "Typical price", "What the price usually covers", "Med 2 relief"],
+      ["Treatment", "Typical 2026 price", "Usually included", "Common extras to watch for", "Revenue Med 2"],
       [
-        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€175–€350 per tooth<br>€1,050–€2,100 for 6 front teeth", "Shade match, building up and shaping the composite, polishing. Consultation often €50–€65 extra or free.", "Usually treated as cosmetic. Ask your dentist."],
-        [`<a href="${p}dental-implants/">Single dental implant</a>`, "€3,000–€3,500 all-in", "Implant, abutment and crown. Bone grafting (€500–€1,500) or a sinus lift (€800–€2,500) is extra if needed.", "Depends on the case. Crowns are listed on Med 2."],
-        [`<a href="${p}dental-implants/#full-arch">Full arch (All-on-4)</a>`, "€12,000–€18,000 per arch", "A fixed bridge of teeth on four implants, scans and planning. Both arches are quoted individually.", "Depends on the case. Ask what your dentist can certify."],
-        [`<a href="${p}invisalign/">Invisalign / clear aligners</a>`, "€2,500–€4,500", "Aligners and reviews. Some clinics price per arch (€2,500–€3,500). Retainers vary.", "Yes, as orthodontic treatment."],
-        [`<a href="${p}veneers/">Porcelain veneers</a>`, "€650–€1,200 per tooth", "Lab-made porcelain or E.max, fitted over two or more visits. Composite veneers €250–€420 per tooth.", "Veneers are listed on Med 2."],
+        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€175–€350 per tooth<br>€1,050–€2,100 for six front teeth", "Shade matching, building up and shaping the composite, polishing.", "Consultation (often €50–€65, free at some clinics); whitening first if you want a brighter shade (about €295–€390).", "Usually treated as cosmetic. Do not assume relief; ask your dentist."],
+        [`<a href="${p}dental-implants/">Single dental implant</a>`, "€3,000–€3,500 with crown", "Implant, abutment and crown, when the quote is itemised all-in.", "3D scan; bone graft (€500–€1,500); sinus lift (€800–€2,500). 'From €1,800' is often placement only.", "Depends on the case. Crowns are listed; implants only in specific cases."],
+        [`<a href="${p}dental-implants/#full-arch">Full arch (All-on-4)</a>`, "€12,000–€18,000 per arch", "Four implants carrying a fixed bridge of teeth, planning and scans.", "Extractions, a temporary bridge, grafting. Each arch is quoted separately.", "Depends on the case. Ask what can be certified."],
+        [`<a href="${p}invisalign/">Invisalign / clear aligners</a>`, "€2,500–€4,500 per case", "Aligners and progress reviews.", "Refinement rounds, retainers, whitening add-ons. Some clinics price per arch (€2,500–€3,500).", "Yes. Orthodontic treatment is listed on Form Med 2."],
+        [`<a href="${p}veneers/">Porcelain &amp; composite veneers</a>`, "Porcelain €650–€1,200 per tooth<br>Composite €250–€420 per tooth", "Preparation, lab-made porcelain or E.max (two or more visits) or chairside composite.", "Temporary veneers, trial smile, whitening of other teeth first.", "Veneers are listed on Form Med 2."],
       ],
-      `Full breakdown in the <a href="${p}costs/">2026 Ireland price guide</a>. Prices checked ${updated}.`,
+      `Full breakdown, payment options and the Med 2 calculator in the <a href="${p}costs/">2026 Ireland price guide</a>. Prices checked ${updated}.`,
     )}
   </div>
 </section>
-<section class="section section-alt" id="how-it-works">
+${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teeth. You get the typical Irish price range, what Med 2 relief could take off where it applies, and an illustrative monthly figure. Nothing you enter here is sent anywhere.")}
+<section class="section" id="guides">
   <div class="wrap">
-    <p class="eyebrow">What happens next</p>
-    <h2>One clinic, not five</h2>
-    <p class="lede">Lead websites often sell the same enquiry to several clinics at once, so your phone rings all week. We do the opposite: one enquiry, one clinic, chosen for your treatment and your area.</p>
-    ${howMatching}
+    <p class="eyebrow">Plain-English treatment guides</p>
+    <h2>The four treatments people ask about most</h2>
+    <p class="lede">What each one is, what it typically costs, how long it lasts, and the honest trade-offs. Each guide goes deeper on prices, timelines and Med 2.</p>
+    ${guideCards(p)}
+    <p class="guides-more">Also in this guide: <a href="${p}costs/">full 2026 price guide</a> · <a href="${p}dublin/">Dublin prices</a> · <a href="${p}cork/">Cork prices</a></p>
+  </div>
+</section>
+<section class="section section-alt" id="reading-a-quote">
+  <div class="wrap">
+    <p class="eyebrow">Before you book</p>
+    <h2>How to read a dental quote</h2>
+    <div class="two-col two-col--top">
+      <div class="prose">
+        <h3>All-in vs fixture-only implant quotes</h3>
+        <p>An implant is three parts: the implant itself (the post in the bone), the abutment that connects to it, and the crown you see. Some clinics advertise a price "from €1,800" for placing the implant alone. Itemised all-in prices for all three are typically €3,000 to €3,500. Compare like with like.</p>
+        <h3>Why consultation fees vary</h3>
+        <p>Some clinics offer a free first consultation; others charge €50 to €150, often because it includes X-rays or a 3D scan. Many take the fee off the treatment if you go ahead. Ask before you book.</p>
+        <h3>The extras that change the total</h3>
+        <p>Scans, bone grafts and sinus lifts for implants; refinements and retainers for aligners; temporary veneers and trial smiles for veneers. A good written quote lists each of these, or says plainly that it is included.</p>
+      </div>
+      <figure class="figure"><img src="${p}images/treatment-plan.jpg" alt="A dentist holding a shade guide and a clear aligner over a printed treatment plan" width="1152" height="864" loading="lazy"><figcaption>Ask for an itemised written treatment plan before you commit.</figcaption></figure>
+    </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap narrow">${med2Box(p, MED2_LIST)}</div>
 </section>
-<section class="section">
-  <div class="wrap two-col">
-    <div class="prose">
-      <p class="eyebrow">Why we exist</p>
-      <h2>Prices you can compare like for like</h2>
-      <p>One clinic's "from €1,800" implant is the screw on its own. Another's €3,200 includes the crown. Bonding is priced per tooth, veneers per tooth, aligners per arch or per case. It is hard to compare.</p>
-      <p>We set out what each treatment usually includes, what pushes the price up, and what to ask at a consultation. When you want to go further, we pass your answers to one clinic we have checked: registered with the Dental Council, transparent about fees, and offering a proper examination before any quote.</p>
-      <p>We are a new, independent Irish service. We will not publish testimonials or ratings until real patients give them.</p>
+<section class="section" id="questions-to-ask">
+  <div class="wrap two-col two-col--top">
+    <div>
+      <p class="eyebrow">Practical checklist</p>
+      <h2>8 questions to ask any Irish clinic</h2>
+      <p class="lede">Worth asking at the consultation, or by email before it, so the quotes you compare cover the same things.</p>
+      ${askList}
+      <p class="table-note">You can check any dentist on the <a href="${DENTAL_COUNCIL}" rel="noopener">Dental Council of Ireland</a> register.</p>
     </div>
     <figure class="figure"><img src="${p}images/natural-smile.jpg" alt="A woman smiling naturally outdoors beside a stone wall on an overcast Irish day" width="1152" height="864" loading="lazy"></figure>
   </div>
 </section>
 <section class="section section-alt">
-  <div class="wrap">
-    <h2>Treatment guides</h2>
-    <div class="cards">
-      <a class="card" href="${p}composite-bonding/"><em class="card-price">€175–€350 <small>per tooth</small></em><strong>Composite bonding</strong><span>Cost per tooth, bonding vs veneers, how long it lasts.</span><b class="card-go">Read the guide →</b></a>
-      <a class="card" href="${p}dental-implants/"><em class="card-price">€3,000–€3,500 <small>single implant</small></em><strong>Dental implants</strong><span>Single implants, All-on-4, the staged timeline, Med 2.</span><b class="card-go">Read the guide →</b></a>
-      <a class="card" href="${p}invisalign/"><em class="card-price">€2,500–€4,500 <small>per case</small></em><strong>Invisalign</strong><span>Clear aligner prices, treatment tiers, payment plans.</span><b class="card-go">Read the guide →</b></a>
-      <a class="card" href="${p}veneers/"><em class="card-price">€650–€1,200 <small>per tooth</small></em><strong>Veneers</strong><span>Porcelain vs composite, cost per tooth, durability.</span><b class="card-go">Read the guide →</b></a>
-      <a class="card" href="${p}dublin/"><em class="card-price">Dublin <small>North · South · City</small></em><strong>Dublin clinics</strong><span>Dublin price ranges and one-clinic consultation matching.</span><b class="card-go">See Dublin →</b></a>
-      <a class="card" href="${p}cork/"><em class="card-price">Cork <small>City &amp; County</small></em><strong>Cork clinics</strong><span>Cork price ranges and one-clinic consultation matching.</span><b class="card-go">See Cork →</b></a>
-    </div>
+  <div class="wrap narrow prose">
+    <p class="eyebrow">About this guide</p>
+    <h2>Independent, and honest about how it is funded</h2>
+    <p>DentalQuotes.ie is a new, independent Irish guide. We are not a clinic and we do not provide treatment. Prices come from clinics' own published price lists, and we say where figures are typical ranges rather than quotes.</p>
+    <p>The guide is paid for by an optional introduction service: if you ask, we pass your enquiry to one Dental Council&#8209;registered clinic in your area, and that clinic pays us a flat marketing fee. We never take a commission on treatment. We will not publish testimonials or ratings until real patients give them.</p>
   </div>
 </section>
 ${faqSection(homeFaqs)}
-${ctaBand()}
+${quiz(p)}
 ${sources()}
 `,
 };
@@ -407,7 +410,7 @@ const bonding: PageDef = {
   path: "composite-bonding/",
   title: "Composite Bonding Ireland: Cost Per Tooth 2026 (€175–€350) | DentalQuotes.ie",
   description:
-    "Composite bonding in Ireland costs about €175–€350 per tooth in 2026. See full-smile prices, what is included, bonding vs veneers, how long it lasts, then get matched with one vetted clinic.",
+    "Composite bonding in Ireland costs about €175–€350 per tooth in 2026. See full-smile prices, what is included, bonding vs veneers, how long it lasts, and what to ask before you book.",
   crumbs: [{ name: "Home", path: "" }, { name: "Composite bonding", path: "composite-bonding/" }],
   faqs: bondingFaqs,
   body: (p) => `
@@ -418,14 +421,16 @@ const bonding: PageDef = {
       <p class="eyebrow">Composite bonding Ireland · 2026 guide</p>
       <h1>Composite bonding in Ireland: what it costs and what you get</h1>
       <p class="lede">Composite bonding typically costs <strong>€175 to €350 per tooth</strong> in Ireland. Most smile makeovers cover four to six upper front teeth, so a full result usually lands between <strong>€1,050 and €2,100</strong>.</p>
+      <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#faq">Common questions</a></nav>
+    </div>
+    <aside class="glance"><p class="glance-title">At a glance</p>
       ${priceStat({ figure: "€175–€350", unit: "per tooth", detail: "Six upper front teeth usually <strong>€1,050–€2,100</strong>. Edge bonding €150–€300 a tooth. No VAT.", med2: "Usually cosmetic: ask about Med 2", kind: "cosmetic" })}
       <ul class="facts">
         <li>Usually one visit, little or no drilling</li>
         <li>Lasts around five to eight years with care</li>
         <li>Consultation often €50–€65, free at some clinics</li>
       </ul>
-    </div>
-    ${quiz(p, { treatment: "bonding", heading: "Get matched for composite bonding" })}
+    </aside>
   </div>
 </section>
 ${estimator("bonding", "Estimate your composite bonding cost")}
@@ -492,7 +497,7 @@ ${estimator("bonding", "Estimate your composite bonding cost")}
   </div>
 </section>
 ${faqSection(bondingFaqs, "Composite bonding questions")}
-${ctaBand("Tell us how many teeth you want to change and we will match you with one vetted bonding clinic near you.")}
+${quiz(p, { treatment: "bonding" })}
 ${sources()}
 `,
 };
@@ -509,7 +514,7 @@ const implants: PageDef = {
   path: "dental-implants/",
   title: "Dental Implants Cost Ireland 2026: Single & All-on-4 Prices | DentalQuotes.ie",
   description:
-    "Dental implants in Ireland: about €3,000–€3,500 for a single implant with crown and €12,000–€18,000 per arch for All-on-4 (2026). Staged timeline, Med 2 tax relief explained, and one vetted clinic match.",
+    "Dental implants in Ireland: about €3,000–€3,500 for a single implant with crown and €12,000–€18,000 per arch for All-on-4 (2026). Staged timeline, hidden extras and Med 2 tax relief explained.",
   crumbs: [{ name: "Home", path: "" }, { name: "Dental implants", path: "dental-implants/" }],
   faqs: implantFaqs,
   body: (p) => `
@@ -520,14 +525,16 @@ const implants: PageDef = {
       <p class="eyebrow">Dental implants Ireland · 2026 cost guide</p>
       <h1>Dental implants in Ireland: real costs, from one tooth to a full arch</h1>
       <p class="lede">A single implant with its abutment and crown typically costs <strong>€3,000 to €3,500</strong> at Irish clinics that publish itemised prices. A fixed full arch on four implants (All-on-4) is commonly <strong>€12,000 to €18,000 per arch</strong>.</p>
+      <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
+    </div>
+    <aside class="glance"><p class="glance-title">At a glance</p>
       ${priceStat({ figure: "€3,000–€3,500", unit: "single implant + crown", detail: "Itemised all-in price. \"From €1,800\" is usually placement only. All-on-4 <strong>€12,000–€18,000 per arch</strong>.", med2: "Med 2: depends on the case", kind: "depends" })}
       <ul class="facts">
         <li>Ask whether "from" prices include the crown</li>
         <li>Grafting, if needed, is usually extra</li>
         <li>Med 2 relief depends on what your dentist certifies</li>
       </ul>
-    </div>
-    ${quiz(p, { treatment: "implants", heading: "Get matched for dental implants" })}
+    </aside>
   </div>
 </section>
 ${estimator("implants", "Estimate your implant cost")}
@@ -580,7 +587,7 @@ ${estimator("implants", "Estimate your implant cost")}
   </div>
 </section>
 ${faqSection(implantFaqs, "Dental implant questions")}
-${ctaBand("Tell us how many teeth you need to replace and we will match you with one vetted implant clinic near you.")}
+${quiz(p, { treatment: "implants" })}
 ${sources()}
 `,
 };
@@ -597,7 +604,7 @@ const aligners: PageDef = {
   path: "invisalign/",
   title: "Invisalign Cost Ireland 2026: Clear Aligner Prices & Med 2 Relief | DentalQuotes.ie",
   description:
-    "Invisalign and clear aligners in Ireland typically cost €2,500–€4,500 in 2026. Treatment tiers, per-arch pricing, payment plans and 20% Med 2 tax relief explained, plus one vetted clinic match.",
+    "Invisalign and clear aligners in Ireland typically cost €2,500–€4,500 in 2026. Treatment tiers, per-arch pricing, payment plans and 20% Med 2 tax relief explained.",
   crumbs: [{ name: "Home", path: "" }, { name: "Invisalign & clear aligners", path: "invisalign/" }],
   faqs: alignerFaqs,
   body: (p) => `
@@ -608,14 +615,16 @@ const aligners: PageDef = {
       <p class="eyebrow">Invisalign Ireland · 2026 cost guide</p>
       <h1>Invisalign and clear aligners in Ireland: costs, plans and tax relief</h1>
       <p class="lede">Invisalign typically costs <strong>€2,500 to €4,500</strong> in Ireland, depending on how much your teeth need to move. Orthodontic treatment is listed on Revenue's Form Med 2, so <strong>20% tax relief</strong> usually brings the real cost down.</p>
+      <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
+    </div>
+    <aside class="glance"><p class="glance-title">At a glance</p>
       ${priceStat({ figure: "€2,500–€4,500", unit: "per case", detail: "Some clinics price per arch (€2,500–€3,500). Ask which retainers and refinements are included.", med2: "Med 2: orthodontic, 20% relief", kind: "yes" })}
       <ul class="facts">
         <li>Many clinics offer monthly payment plans</li>
         <li>Often 6–18 months of treatment</li>
         <li>Retainers keep the result: check what they cost</li>
       </ul>
-    </div>
-    ${quiz(p, { treatment: "aligners", heading: "Get matched for Invisalign" })}
+    </aside>
   </div>
 </section>
 ${estimator("aligners", "Estimate your Invisalign cost")}
@@ -654,7 +663,7 @@ ${estimator("aligners", "Estimate your Invisalign cost")}
   </div>
 </section>
 ${faqSection(alignerFaqs, "Invisalign questions")}
-${ctaBand("Tell us what you would like to straighten and we will match you with one vetted aligner provider near you.")}
+${quiz(p, { treatment: "aligners" })}
 ${sources()}
 `,
 };
@@ -670,7 +679,7 @@ const veneers: PageDef = {
   path: "veneers/",
   title: "Veneers Ireland 2026: Porcelain vs Composite Cost Per Tooth | DentalQuotes.ie",
   description:
-    "Veneers in Ireland cost about €650–€1,200 per tooth for porcelain and €250–€420 for composite in 2026. Compare durability, full-smile prices and Med 2 relief, then get matched with one vetted clinic.",
+    "Veneers in Ireland cost about €650–€1,200 per tooth for porcelain and €250–€420 for composite in 2026. Compare durability, full-smile prices and Med 2 relief.",
   crumbs: [{ name: "Home", path: "" }, { name: "Veneers", path: "veneers/" }],
   faqs: veneerFaqs,
   body: (p) => `
@@ -681,14 +690,16 @@ const veneers: PageDef = {
       <p class="eyebrow">Veneers Ireland · 2026 cost guide</p>
       <h1>Veneers in Ireland: porcelain vs composite, and what each really costs</h1>
       <p class="lede">Porcelain veneers typically cost <strong>€650 to €1,200 per tooth</strong> in Ireland; composite veneers about <strong>€250 to €420</strong>. Porcelain lasts longer and resists staining; composite is cheaper, quicker and easier to repair.</p>
+      <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
+    </div>
+    <aside class="glance"><p class="glance-title">At a glance</p>
       ${priceStat({ figure: "€650–€1,200", unit: "porcelain, per tooth", detail: "E.max €750–€1,050. Composite veneers <strong>€250–€420</strong> a tooth. No VAT.", med2: "Med 2: veneers are listed", kind: "yes" })}
       <ul class="facts">
         <li>Most smiles involve four to eight upper teeth</li>
         <li>Porcelain: two or more visits, lab-made</li>
         <li>Veneers are listed on Revenue's Form Med 2</li>
       </ul>
-    </div>
-    ${quiz(p, { treatment: "veneers", heading: "Get matched for veneers" })}
+    </aside>
   </div>
 </section>
 ${estimator("veneers", "Estimate your veneers cost")}
@@ -732,7 +743,7 @@ ${estimator("veneers", "Estimate your veneers cost")}
   </div>
 </section>
 ${faqSection(veneerFaqs, "Veneer questions")}
-${ctaBand("Tell us how many teeth you are thinking about and we will match you with one vetted cosmetic clinic near you.")}
+${quiz(p, { treatment: "veneers" })}
 ${sources()}
 `,
 };
@@ -758,14 +769,15 @@ const costs: PageDef = {
       <p class="eyebrow">2026 Ireland private dental price guide</p>
       <h1>What private dental treatment costs in Ireland in 2026</h1>
       <p class="lede">Composite bonding, dental implants, All-on-4, Invisalign and veneers side by side: typical prices, what is included, what drives the cost up, and how much Med 2 tax relief takes off.</p>
+      <nav class="jump" aria-label="On this page"><a href="#med2">Med 2 tax relief</a><a href="#calculator">Med 2 calculator</a><a href="#faq">Common questions</a></nav>
+    </div>
+    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/treatment-plan.jpg" alt="A dentist holding a shade guide and a clear aligner over a printed treatment plan" width="1152" height="864" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
       <ul class="facts">
         <li>No VAT on dental treatment</li>
         <li>20% Med 2 relief on qualifying non-routine treatment</li>
         <li>Always compare what a quote includes</li>
       </ul>
-      ${treatmentTiles("Get matched for a treatment")}
-    </div>
-    ${quiz(p)}
+    </aside>
   </div>
 </section>
 <section class="section">
@@ -828,7 +840,7 @@ ${estimator("implants", "Estimate a treatment cost", "Typical Irish price range 
   </div>
 </section>
 ${faqSection(costFaqs, "Price and payment questions")}
-${ctaBand()}
+${quiz(p, {})}
 ${sources()}
 `,
 };
@@ -843,7 +855,7 @@ const dublin: PageDef = {
   path: "dublin/",
   title: "Dental Implants Dublin & Cosmetic Dentist Costs 2026 | DentalQuotes.ie",
   description:
-    "Dental implants, composite bonding, Invisalign and veneers in Dublin: 2026 price ranges and free matching with one vetted, Dental Council-registered clinic in South Dublin, North Dublin or the City Centre.",
+    "Dental implants, composite bonding, Invisalign and veneers in Dublin: 2026 price ranges from published Dublin clinic prices, what quotes include, and Med 2 tax relief explained.",
   crumbs: [{ name: "Home", path: "" }, { name: "Dublin", path: "dublin/" }],
   faqs: dublinFaqs,
   body: (p) => `
@@ -851,20 +863,21 @@ const dublin: PageDef = {
   <div class="wrap hero-grid">
     <div>
       ${crumbs(p, dublin.crumbs)}
-      <p class="eyebrow">Dublin consultation matching</p>
-      <h1>Dental implants and cosmetic dentistry in Dublin: prices and one vetted clinic</h1>
-      <p class="lede">Find out what implants, composite bonding, Invisalign and veneers typically cost in Dublin, then get introduced to <strong>one</strong> Dental Council&#8209;registered clinic covering your side of the city.</p>
+      <p class="eyebrow">Dublin dental price guide · ${updated}</p>
+      <h1>What dental implants and cosmetic dentistry cost in Dublin</h1>
+      <p class="lede">Find out what implants, composite bonding, Invisalign and veneers typically cost in Dublin, what a quote usually includes, and how Med 2 tax relief applies. Figures are typical ranges from Dublin clinics that publish their prices.</p>
+      <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
+    </div>
+    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/consultation-room.jpg" alt="A calm, sunlit dental consultation room" width="1280" height="720" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
       <ul class="facts">
         <li>South Dublin, North Dublin and City Centre</li>
-        <li>One clinic per enquiry, free for patients</li>
         <li>Prices from published Dublin clinic price lists</li>
+        <li>No VAT on dental treatment; 20% Med 2 relief on qualifying work</li>
       </ul>
-      ${locationPills([{ id: "dublin-south", name: "South Dublin" }, { id: "dublin-north", name: "North Dublin" }, { id: "dublin-city", name: "City Centre" }], "Your side of Dublin")}
-      ${treatmentTiles()}
-    </div>
-    ${quiz(p, { location: "dublin-city", heading: "Get matched with a Dublin clinic" })}
+    </aside>
   </div>
 </section>
+${estimator("implants", "Estimate your cost in Dublin")}
 <section class="section">
   <div class="wrap">
     <h2>Dublin price ranges (2026)</h2>
@@ -883,18 +896,17 @@ const dublin: PageDef = {
 </section>
 <section class="section section-alt">
   <div class="wrap">
-    <h2>Where we match in Dublin</h2>
+    <h2>Areas covered in Dublin</h2>
     <div class="cards">
       <div class="card"><strong>South Dublin</strong><span>Dún Laoghaire, Blackrock, Stillorgan, Dundrum, Sandyford, Rathfarnham, Terenure, Tallaght, Lucan and nearby.</span></div>
       <div class="card"><strong>North Dublin</strong><span>Swords, Malahide, Portmarnock, Howth, Clontarf, Santry, Finglas, Blanchardstown and nearby.</span></div>
       <div class="card"><strong>City Centre</strong><span>Dublin 1, 2, 4, 6, 7 and 8, including the Docklands, Ranelagh and Rathmines.</span></div>
     </div>
-    ${howMatching}
   </div>
 </section>
 <section class="section"><div class="wrap narrow">${med2Box(p, MED2_LIST)}</div></section>
 ${faqSection(dublinFaqs, "Dublin questions")}
-${ctaBand("Tell us where in Dublin you are and what you need, and we will introduce you to one vetted clinic.")}
+${quiz(p, { location: "dublin-city", where: "in Dublin" })}
 ${sources()}
 `,
 };
@@ -909,7 +921,7 @@ const cork: PageDef = {
   path: "cork/",
   title: "Dental Implants Cork & Cosmetic Dentist Costs 2026 | DentalQuotes.ie",
   description:
-    "Dental implants, composite bonding, Invisalign and veneers in Cork: 2026 price ranges for Cork City and County, and free matching with one vetted, Dental Council-registered clinic.",
+    "Dental implants, composite bonding, Invisalign and veneers in Cork: 2026 price ranges for Cork City and County, what quotes include, and Med 2 tax relief explained.",
   crumbs: [{ name: "Home", path: "" }, { name: "Cork", path: "cork/" }],
   faqs: corkFaqs,
   body: (p) => `
@@ -917,19 +929,21 @@ const cork: PageDef = {
   <div class="wrap hero-grid">
     <div>
       ${crumbs(p, cork.crumbs)}
-      <p class="eyebrow">Cork consultation matching</p>
-      <h1>Dental implants and cosmetic dentistry in Cork: prices and one vetted clinic</h1>
-      <p class="lede">Typical Cork prices for implants, composite bonding, Invisalign and veneers, and a free introduction to <strong>one</strong> Dental Council&#8209;registered clinic in Cork City or County.</p>
+      <p class="eyebrow">Cork dental price guide · ${updated}</p>
+      <h1>What dental implants and cosmetic dentistry cost in Cork</h1>
+      <p class="lede">Typical Cork prices for implants, composite bonding, Invisalign and veneers, what a quote usually includes, and how Med 2 tax relief applies across Cork City and County.</p>
+      <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
+    </div>
+    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/consultation-room.jpg" alt="A calm, sunlit dental consultation room" width="1280" height="720" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
       <ul class="facts">
         <li>Cork City and County</li>
-        <li>One clinic per enquiry, free for patients</li>
-        <li>Irish clinics only</li>
+        <li>Prices from published Cork clinic price lists</li>
+        <li>No VAT on dental treatment; 20% Med 2 relief on qualifying work</li>
       </ul>
-      ${treatmentTiles()}
-    </div>
-    ${quiz(p, { location: "cork", heading: "Get matched with a Cork clinic" })}
+    </aside>
   </div>
 </section>
+${estimator("implants", "Estimate your cost in Cork")}
 <section class="section">
   <div class="wrap">
     <h2>Cork price ranges (2026)</h2>
@@ -948,18 +962,17 @@ const cork: PageDef = {
 </section>
 <section class="section section-alt">
   <div class="wrap">
-    <h2>Where we match in Cork</h2>
+    <h2>Areas covered in Cork</h2>
     <div class="cards">
       <div class="card"><strong>Cork City</strong><span>City Centre, Douglas, Blackrock, Ballincollig, Bishopstown, Wilton, Mayfield and Glanmire.</span></div>
       <div class="card"><strong>East Cork</strong><span>Cobh, Carrigtwohill, Midleton, Youghal and nearby.</span></div>
       <div class="card"><strong>North, South &amp; West Cork</strong><span>Mallow, Fermoy, Carrigaline, Kinsale, Bandon, Clonakilty, Skibbereen and nearby.</span></div>
     </div>
-    ${howMatching}
   </div>
 </section>
 <section class="section"><div class="wrap narrow">${med2Box(p, MED2_LIST)}</div></section>
 ${faqSection(corkFaqs, "Cork questions")}
-${ctaBand("Tell us where in Cork you are and what you need, and we will introduce you to one vetted clinic.")}
+${quiz(p, { location: "cork", where: "in Cork" })}
 ${sources()}
 `,
 };
@@ -1049,7 +1062,7 @@ await write(
   join(dist, "llms.txt"),
   `# DentalQuotes.ie
 
-> DentalQuotes.ie is an independent Irish guide to private dental treatment costs (composite bonding, dental implants including All-on-4, Invisalign and clear aligners, and veneers) and a free patient-matching service. Each enquiry is matched with one vetted, Dental Council of Ireland-registered clinic in the patient's area, never a list. It is free for patients and funded by flat clinic marketing fees, never commissions on treatment. It does not arrange treatment abroad.
+> DentalQuotes.ie is an independent Irish guide to private dental treatment costs (composite bonding, dental implants including All-on-4, Invisalign and clear aligners, and veneers) with an optional free introduction service. Patients who ask are introduced to one vetted, Dental Council of Ireland-registered clinic in the patient's area, never a list. It is free for patients and funded by flat clinic marketing fees, never commissions on treatment. It does not arrange treatment abroad.
 
 ## Key facts (Ireland, 2026; typical ranges from published clinic price lists, not quotes)
 
