@@ -61,10 +61,15 @@
         <li>One clinic per enquiry, free for patients</li>
         <li>Irish clinics only</li>
       </ul>
+      <div class="picker">
+  <p class="picker-label">Start with a treatment<span>Typical 2026 Irish prices · tap to start</span></p>
+  <div class="tiles"><button type="button" class="tile" data-preset-treatment="bonding"><span class="tile-name">Composite bonding</span><span class="tile-price">€175–€350</span><span class="tile-unit">per tooth</span></button><button type="button" class="tile" data-preset-treatment="implants"><span class="tile-name">Dental implant</span><span class="tile-price">€3,000–€3,500</span><span class="tile-unit">with crown</span></button><button type="button" class="tile" data-preset-treatment="fullarch"><span class="tile-name">All-on-4 full arch</span><span class="tile-price">€12k–€18k</span><span class="tile-unit">per arch</span></button><button type="button" class="tile" data-preset-treatment="aligners"><span class="tile-name">Invisalign / aligners</span><span class="tile-price">€2,500–€4,500</span><span class="tile-unit">per case</span></button><button type="button" class="tile" data-preset-treatment="veneers"><span class="tile-name">Porcelain veneers</span><span class="tile-price">€650–€1,200</span><span class="tile-unit">per tooth</span></button><button type="button" class="tile tile--ghost" data-preset-treatment="unsure"><span class="tile-name">Not sure yet</span><span class="tile-price">Help me choose</span><span class="tile-unit">free</span></button></div>
+</div>
     </div>
     <div class="quiz-card" id="quiz">
   <h2>Get matched with a Cork clinic</h2>
   <p>Six quick questions, about a minute. Free, no obligation.</p>
+  <ul class="quiz-trust"><li>Free</li><li>1 clinic, not 5</li><li>About 60 seconds</li></ul>
   <div data-dq-quiz data-treatment="" data-location="cork" data-privacy="../privacy/">
     <noscript><p class="quiz-fallback">The matching quiz needs JavaScript. Please enable it to send an enquiry.</p></noscript>
   </div>
@@ -85,7 +90,7 @@
       <div class="card"><strong>East Cork</strong><span>Cobh, Carrigtwohill, Midleton, Youghal and nearby.</span></div>
       <div class="card"><strong>North, South &amp; West Cork</strong><span>Mallow, Fermoy, Carrigaline, Kinsale, Bandon, Clonakilty, Skibbereen and nearby.</span></div>
     </div>
-    <ol class="steps">
+    <ol class="steps timeline">
   <li><strong>You answer six questions</strong>Treatment, what you want to fix, where you are, how you would like to pay and when.</li>
   <li><strong>We check the fit</strong>We read every enquiry and may contact you once to confirm the details before anything is shared.</li>
   <li><strong>One clinic, not five</strong>Your enquiry goes to a single vetted, Dental Council&#8209;registered clinic covering your area. Your phone does not ring off the hook.</li>
@@ -134,6 +139,7 @@
       <p class="footer-small">General information only, not dental, medical or tax advice. Prices are typical ranges from published Irish clinic price lists (December 2026); your clinic gives you its own written quote after an examination. We do not arrange treatment abroad. © 2026 DentalQuotes.ie</p>
     </div>
   </footer>
+  <a class="mobile-cta" href="#quiz" data-mobile-cta><span>Get matched with one clinic</span><small>Free · 1 min</small></a>
   <script type="module" src="../assets/app.js"></script>
 </body>
 </html>
