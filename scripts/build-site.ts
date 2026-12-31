@@ -163,6 +163,7 @@ ${page.body(p)}
       <p class="footer-small">General information only, not dental, medical or tax advice. Prices are typical ranges from published Irish clinic price lists (${updated}); your clinic gives you its own written quote after an examination. We do not arrange treatment abroad. © 2026 DentalQuotes.ie</p>
     </div>
   </footer>
+  <a class="mobile-cta" href="${page.path === "privacy/" || page.path === "404.html" ? (p || "./") + "#quiz" : "#quiz"}" data-mobile-cta><span>Get matched with one clinic</span><small>Free · 1 min</small></a>
   <script type="module" src="${p}assets/app.js"><\/script>
 </body>
 </html>
@@ -179,6 +180,7 @@ function quiz(p: string, opts: { treatment?: string; location?: string; heading?
   return `<div class="quiz-card" id="quiz">
   <h2>${opts.heading ?? "Get matched with one vetted clinic"}</h2>
   <p>${opts.intro ?? "Six quick questions, about a minute. Free, no obligation."}</p>
+  <ul class="quiz-trust"><li>Free</li><li>1 clinic, not 5</li><li>About 60 seconds</li></ul>
   <div data-dq-quiz data-treatment="${opts.treatment ?? ""}" data-location="${opts.location ?? ""}" data-privacy="${p}privacy/">
     <noscript><p class="quiz-fallback">The matching quiz needs JavaScript. Please enable it to send an enquiry.</p></noscript>
   </div>
@@ -205,7 +207,7 @@ function sources(extra = ""): string {
   return `<section class="section"><div class="wrap narrow sources"><h2 style="font-size:1.2rem">Sources and how we price</h2><p>Price ranges are compiled from the published price pages of private dental clinics in Dublin and Cork, checked in ${updated}. They are typical ranges, not quotes. Tax relief information is from Revenue's <a href="${REVENUE_MED2}" rel="noopener">Form Med 2</a> and <a href="${REVENUE_HEALTH}" rel="noopener">health expenses guidance</a>. You can check any dentist on the <a href="${DENTAL_COUNCIL}" rel="noopener">Dental Council of Ireland</a> register. ${extra}</p></div></section>`;
 }
 
-const howMatching = `<ol class="steps">
+const howMatching = `<ol class="steps timeline">
   <li><strong>You answer six questions</strong>Treatment, what you want to fix, where you are, how you would like to pay and when.</li>
   <li><strong>We check the fit</strong>We read every enquiry and may contact you once to confirm the details before anything is shared.</li>
   <li><strong>One clinic, not five</strong>Your enquiry goes to a single vetted, Dental Council&#8209;registered clinic covering your area. Your phone does not ring off the hook.</li>
@@ -222,6 +224,84 @@ function med2Box(p: string, focus: string): string {
 }
 
 const MED2_LIST = "Form Med 2 lists crowns, veneers and etched fillings, tip replacing, post and core build-ups, inlays, root canal treatment, periodontal (gum) treatment, orthodontic treatment, surgical extraction of impacted wisdom teeth, and bridgework. Extractions, scaling, ordinary fillings and dentures are excluded by law.";
+
+
+const check = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function trustRow(): string {
+  return `<ul class="trust-row">
+  <li>${check}Dental Council&#8209;registered clinics only</li>
+  <li>${check}One clinic per enquiry, not five</li>
+  <li>${check}Free for patients, no obligation</li>
+  <li>${check}Irish clinics only, no dental tourism</li>
+</ul>`;
+}
+
+type Tile = { id: string; name: string; price: string; unit: string };
+const TILES: Tile[] = [
+  { id: "bonding", name: "Composite bonding", price: "€175–€350", unit: "per tooth" },
+  { id: "implants", name: "Dental implant", price: "€3,000–€3,500", unit: "with crown" },
+  { id: "fullarch", name: "All-on-4 full arch", price: "€12k–€18k", unit: "per arch" },
+  { id: "aligners", name: "Invisalign / aligners", price: "€2,500–€4,500", unit: "per case" },
+  { id: "veneers", name: "Porcelain veneers", price: "€650–€1,200", unit: "per tooth" },
+  { id: "unsure", name: "Not sure yet", price: "Help me choose", unit: "free" },
+];
+
+function treatmentTiles(label = "Start with a treatment"): string {
+  return `<div class="picker">
+  <p class="picker-label">${label}<span>Typical 2026 Irish prices · tap to start</span></p>
+  <div class="tiles">${TILES.map(
+    (t) => `<button type="button" class="tile${t.id === "unsure" ? " tile--ghost" : ""}" data-preset-treatment="${t.id}"><span class="tile-name">${t.name}</span><span class="tile-price">${t.price}</span><span class="tile-unit">${t.unit}</span></button>`,
+  ).join("")}</div>
+</div>`;
+}
+
+type Pill = { id: string; name: string };
+const COUNTY_PILLS: Pill[] = [
+  { id: "dublin-south", name: "Dublin South" },
+  { id: "dublin-north", name: "Dublin North" },
+  { id: "dublin-city", name: "Dublin City" },
+  { id: "cork", name: "Cork" },
+  { id: "galway", name: "Galway" },
+  { id: "limerick", name: "Limerick" },
+  { id: "kildare-wicklow-meath", name: "Kildare · Wicklow · Meath" },
+  { id: "other", name: "Elsewhere" },
+];
+function locationPills(pills: Pill[] = COUNTY_PILLS, label = "Where are you?"): string {
+  return `<div class="pills" role="group" aria-label="${label}"><span class="pills-label">${label}</span>${pills
+    .map((c) => `<button type="button" class="pill" data-preset-location="${c.id}">${c.name}</button>`)
+    .join("")}</div>`;
+}
+
+function priceStat(o: { figure: string; unit: string; detail: string; med2: string; kind: "yes" | "depends" | "cosmetic" }): string {
+  return `<div class="price-stat">
+  <div class="price-main"><span class="price-figure">${o.figure}</span><span class="price-unit">${o.unit}</span></div>
+  <p class="price-detail">${o.detail}</p>
+  <div class="price-meta"><span class="badge badge-${o.kind}">${o.med2}</span><span class="checked">Published Irish clinic prices · checked ${updated}</span></div>
+</div>`;
+}
+
+function estimator(treatment: string, heading = "Estimate your cost", intro = "Pick a treatment and how many teeth. You get the typical Irish price range, what Med 2 relief could take off, and an illustrative monthly figure."): string {
+  return `<section class="section section-estimator" id="estimate">
+  <div class="wrap">
+    <p class="eyebrow">Interactive estimator</p>
+    <h2>${heading}</h2>
+    <p class="lede">${intro}</p>
+    <div data-dq-estimator data-treatment="${treatment}"><noscript><p>The estimator needs JavaScript. See the price tables on this page instead.</p></noscript></div>
+  </div>
+</section>`;
+}
+
+const askList = `<ul class="checklist">
+  <li>Is the consultation free, or is the fee taken off the treatment if I go ahead?</li>
+  <li>For implants: does the price include the abutment and crown, or is it the placement only?</li>
+  <li>Are scans, X-rays and any bone graft or sinus lift included in the written quote?</li>
+  <li>For aligners: how many refinement rounds and which retainers are included?</li>
+  <li>Who will carry out my treatment, and are they on the Dental Council register (and the specialist register, where relevant)?</li>
+  <li>What reviews and aftercare are included, and what would a repair or replacement cost?</li>
+  <li>Will you complete and sign Form Med 2 for the parts of my treatment that qualify?</li>
+  <li>Is there an interest-free payment plan, and what deposit does it need?</li>
+</ul>`;
 
 // ---------- PAGES ----------
 const homeFaqs: Faq[] = [
@@ -244,19 +324,17 @@ const home: PageDef = {
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Independent Irish dental cost guide</p>
-      <h1>Know what private dental treatment costs in Ireland. Then meet one good clinic.</h1>
-      <p class="lede">Plain 2026 prices for composite bonding, dental implants, Invisalign and veneers, what is and is not included, and how 20% Med 2 tax relief works. When you are ready, we introduce you to one vetted, Dental Council&#8209;registered clinic near you.</p>
-      <ul class="facts">
-        <li>One clinic per enquiry, never blasted to five</li>
-        <li>Free for patients, no obligation to book</li>
-        <li>Irish clinics only, no dental tourism</li>
-      </ul>
-      <figure><img src="${p}images/consultation-room.jpg" alt="A bright, quiet dental consultation room with daylight from a large window" width="1280" height="720" loading="eager"></figure>
+      <p class="eyebrow">Independent Irish dental cost guide <span class="chip">Prices checked ${updated}</span></p>
+      <h1>What private dental treatment costs in Ireland. Then one good clinic, not five.</h1>
+      <p class="lede">Plain 2026 prices for composite bonding, implants, Invisalign and veneers, what 20% Med 2 tax relief takes off, and an introduction to <strong>one</strong> vetted, Dental Council&#8209;registered clinic near you.</p>
+      ${trustRow()}
+      ${treatmentTiles()}
+      ${locationPills()}
     </div>
     ${quiz(p)}
   </div>
 </section>
+${estimator("bonding")}
 <section class="section" id="costs">
   <div class="wrap">
     <p class="eyebrow">2026 price summary</p>
@@ -277,7 +355,7 @@ const home: PageDef = {
 </section>
 <section class="section section-alt" id="how-it-works">
   <div class="wrap">
-    <p class="eyebrow">How matching works</p>
+    <p class="eyebrow">What happens next</p>
     <h2>One clinic, not five</h2>
     <p class="lede">Lead websites often sell the same enquiry to several clinics at once, so your phone rings all week. We do the opposite: one enquiry, one clinic, chosen for your treatment and your area.</p>
     ${howMatching}
@@ -302,12 +380,12 @@ const home: PageDef = {
   <div class="wrap">
     <h2>Treatment guides</h2>
     <div class="cards">
-      <a class="card" href="${p}composite-bonding/"><strong>Composite bonding</strong><span>Cost per tooth, bonding vs veneers, how long it lasts.</span></a>
-      <a class="card" href="${p}dental-implants/"><strong>Dental implants</strong><span>Single implants, All-on-4, the staged timeline, Med 2.</span></a>
-      <a class="card" href="${p}invisalign/"><strong>Invisalign</strong><span>Clear aligner prices, treatment tiers, payment plans.</span></a>
-      <a class="card" href="${p}veneers/"><strong>Veneers</strong><span>Porcelain vs composite, cost per tooth, durability.</span></a>
-      <a class="card" href="${p}dublin/"><strong>Dublin</strong><span>North, South and City Centre consultation matching.</span></a>
-      <a class="card" href="${p}cork/"><strong>Cork</strong><span>Cork City and County consultation matching.</span></a>
+      <a class="card" href="${p}composite-bonding/"><em class="card-price">€175–€350 <small>per tooth</small></em><strong>Composite bonding</strong><span>Cost per tooth, bonding vs veneers, how long it lasts.</span><b class="card-go">Read the guide →</b></a>
+      <a class="card" href="${p}dental-implants/"><em class="card-price">€3,000–€3,500 <small>single implant</small></em><strong>Dental implants</strong><span>Single implants, All-on-4, the staged timeline, Med 2.</span><b class="card-go">Read the guide →</b></a>
+      <a class="card" href="${p}invisalign/"><em class="card-price">€2,500–€4,500 <small>per case</small></em><strong>Invisalign</strong><span>Clear aligner prices, treatment tiers, payment plans.</span><b class="card-go">Read the guide →</b></a>
+      <a class="card" href="${p}veneers/"><em class="card-price">€650–€1,200 <small>per tooth</small></em><strong>Veneers</strong><span>Porcelain vs composite, cost per tooth, durability.</span><b class="card-go">Read the guide →</b></a>
+      <a class="card" href="${p}dublin/"><em class="card-price">Dublin <small>North · South · City</small></em><strong>Dublin clinics</strong><span>Dublin price ranges and one-clinic consultation matching.</span><b class="card-go">See Dublin →</b></a>
+      <a class="card" href="${p}cork/"><em class="card-price">Cork <small>City &amp; County</small></em><strong>Cork clinics</strong><span>Cork price ranges and one-clinic consultation matching.</span><b class="card-go">See Cork →</b></a>
     </div>
   </div>
 </section>
@@ -340,6 +418,7 @@ const bonding: PageDef = {
       <p class="eyebrow">Composite bonding Ireland · 2026 guide</p>
       <h1>Composite bonding in Ireland: what it costs and what you get</h1>
       <p class="lede">Composite bonding typically costs <strong>€175 to €350 per tooth</strong> in Ireland. Most smile makeovers cover four to six upper front teeth, so a full result usually lands between <strong>€1,050 and €2,100</strong>.</p>
+      ${priceStat({ figure: "€175–€350", unit: "per tooth", detail: "Six upper front teeth usually <strong>€1,050–€2,100</strong>. Edge bonding €150–€300 a tooth. No VAT.", med2: "Usually cosmetic: ask about Med 2", kind: "cosmetic" })}
       <ul class="facts">
         <li>Usually one visit, little or no drilling</li>
         <li>Lasts around five to eight years with care</li>
@@ -349,6 +428,7 @@ const bonding: PageDef = {
     ${quiz(p, { treatment: "bonding", heading: "Get matched for composite bonding" })}
   </div>
 </section>
+${estimator("bonding", "Estimate your composite bonding cost")}
 <section class="section">
   <div class="wrap">
     <h2>Composite bonding cost per tooth and per smile</h2>
@@ -440,6 +520,7 @@ const implants: PageDef = {
       <p class="eyebrow">Dental implants Ireland · 2026 cost guide</p>
       <h1>Dental implants in Ireland: real costs, from one tooth to a full arch</h1>
       <p class="lede">A single implant with its abutment and crown typically costs <strong>€3,000 to €3,500</strong> at Irish clinics that publish itemised prices. A fixed full arch on four implants (All-on-4) is commonly <strong>€12,000 to €18,000 per arch</strong>.</p>
+      ${priceStat({ figure: "€3,000–€3,500", unit: "single implant + crown", detail: "Itemised all-in price. \"From €1,800\" is usually placement only. All-on-4 <strong>€12,000–€18,000 per arch</strong>.", med2: "Med 2: depends on the case", kind: "depends" })}
       <ul class="facts">
         <li>Ask whether "from" prices include the crown</li>
         <li>Grafting, if needed, is usually extra</li>
@@ -449,6 +530,7 @@ const implants: PageDef = {
     ${quiz(p, { treatment: "implants", heading: "Get matched for dental implants" })}
   </div>
 </section>
+${estimator("implants", "Estimate your implant cost")}
 <section class="section">
   <div class="wrap">
     <h2>Dental implant costs in Ireland (2026)</h2>
@@ -526,6 +608,7 @@ const aligners: PageDef = {
       <p class="eyebrow">Invisalign Ireland · 2026 cost guide</p>
       <h1>Invisalign and clear aligners in Ireland: costs, plans and tax relief</h1>
       <p class="lede">Invisalign typically costs <strong>€2,500 to €4,500</strong> in Ireland, depending on how much your teeth need to move. Orthodontic treatment is listed on Revenue's Form Med 2, so <strong>20% tax relief</strong> usually brings the real cost down.</p>
+      ${priceStat({ figure: "€2,500–€4,500", unit: "per case", detail: "Some clinics price per arch (€2,500–€3,500). Ask which retainers and refinements are included.", med2: "Med 2: orthodontic, 20% relief", kind: "yes" })}
       <ul class="facts">
         <li>Many clinics offer monthly payment plans</li>
         <li>Often 6–18 months of treatment</li>
@@ -535,6 +618,7 @@ const aligners: PageDef = {
     ${quiz(p, { treatment: "aligners", heading: "Get matched for Invisalign" })}
   </div>
 </section>
+${estimator("aligners", "Estimate your Invisalign cost")}
 <section class="section">
   <div class="wrap">
     <h2>Invisalign and clear aligner prices in Ireland (2026)</h2>
@@ -597,6 +681,7 @@ const veneers: PageDef = {
       <p class="eyebrow">Veneers Ireland · 2026 cost guide</p>
       <h1>Veneers in Ireland: porcelain vs composite, and what each really costs</h1>
       <p class="lede">Porcelain veneers typically cost <strong>€650 to €1,200 per tooth</strong> in Ireland; composite veneers about <strong>€250 to €420</strong>. Porcelain lasts longer and resists staining; composite is cheaper, quicker and easier to repair.</p>
+      ${priceStat({ figure: "€650–€1,200", unit: "porcelain, per tooth", detail: "E.max €750–€1,050. Composite veneers <strong>€250–€420</strong> a tooth. No VAT.", med2: "Med 2: veneers are listed", kind: "yes" })}
       <ul class="facts">
         <li>Most smiles involve four to eight upper teeth</li>
         <li>Porcelain: two or more visits, lab-made</li>
@@ -606,6 +691,7 @@ const veneers: PageDef = {
     ${quiz(p, { treatment: "veneers", heading: "Get matched for veneers" })}
   </div>
 </section>
+${estimator("veneers", "Estimate your veneers cost")}
 <section class="section">
   <div class="wrap">
     <h2>Veneer costs in Ireland (2026)</h2>
@@ -677,6 +763,7 @@ const costs: PageDef = {
         <li>20% Med 2 relief on qualifying non-routine treatment</li>
         <li>Always compare what a quote includes</li>
       </ul>
+      ${treatmentTiles("Get matched for a treatment")}
     </div>
     ${quiz(p)}
   </div>
@@ -708,6 +795,17 @@ const costs: PageDef = {
         ["Replacement aligner retainers", "About €150 each"],
       ],
     )}
+  </div>
+</section>
+${estimator("implants", "Estimate a treatment cost", "Typical Irish price range for the treatment and number of teeth you pick, what 20% Med 2 relief could take off, and an illustrative monthly figure.")}
+<section class="section">
+  <div class="wrap two-col two-col--top">
+    <div class="prose">
+      <p class="eyebrow">Before you book</p>
+      <h2>Eight questions to ask at your consultation</h2>
+      <p>Most price confusion comes from quotes that cover different things. Ask these and get the answers in your written treatment plan.</p>
+    </div>
+    ${askList}
   </div>
 </section>
 <section class="section section-alt" id="calculator">
@@ -761,6 +859,8 @@ const dublin: PageDef = {
         <li>One clinic per enquiry, free for patients</li>
         <li>Prices from published Dublin clinic price lists</li>
       </ul>
+      ${locationPills([{ id: "dublin-south", name: "South Dublin" }, { id: "dublin-north", name: "North Dublin" }, { id: "dublin-city", name: "City Centre" }], "Your side of Dublin")}
+      ${treatmentTiles()}
     </div>
     ${quiz(p, { location: "dublin-city", heading: "Get matched with a Dublin clinic" })}
   </div>
@@ -825,6 +925,7 @@ const cork: PageDef = {
         <li>One clinic per enquiry, free for patients</li>
         <li>Irish clinics only</li>
       </ul>
+      ${treatmentTiles()}
     </div>
     ${quiz(p, { location: "cork", heading: "Get matched with a Cork clinic" })}
   </div>

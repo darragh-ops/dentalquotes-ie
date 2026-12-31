@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { LEAD_WEBHOOK_URL } from "../config";
 import {
   BUDGETS,
@@ -53,6 +53,21 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref }: Props) 
   const [reference, setReference] = useState("");
 
   const scopeOptions = SCOPES[treatment] ?? SCOPES.unsure;
+
+  // Treatment tiles, location pills and the estimator elsewhere on the page pre-fill the quiz.
+  useEffect(() => {
+    function onPreset(event: Event) {
+      const detail = (event as CustomEvent<{ treatment?: string; location?: string }>).detail ?? {};
+      if (detail.location && LOCATIONS.some((option) => option.id === detail.location)) setLocation(detail.location);
+      if (isTreatment(detail.treatment)) {
+        setTreatment(detail.treatment as string);
+        setScope("");
+        setStep(1);
+      }
+    }
+    window.addEventListener("dq:preset", onPreset);
+    return () => window.removeEventListener("dq:preset", onPreset);
+  }, []);
 
   function choose(setter: (value: string) => void, value: string) {
     setter(value);
