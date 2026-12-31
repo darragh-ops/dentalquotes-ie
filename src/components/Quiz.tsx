@@ -161,9 +161,9 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref, guideHref
         <div className="dq-guide-unlock">
           <p className="dq-kicker">Your free guide</p>
           <p>
-            <strong>2026 Irish Dental Buyer&rsquo;s Guide &amp; 3-Clinic Quote Worksheet (PDF).</strong> Hidden extras
-            checklist, Med 2 tax relief rules, 10 consultation questions and a printable sheet for comparing three quotes.
-          </p>
+            <strong>Download: 5 Costly Mistakes When Choosing a Dental Clinic (2026 PDF).</strong> Headline
+            implant quotes that leave out the crown and scan, 20% Med 2 tax relief, paying a deposit before an itemised
+            written plan, and a printable sheet for comparing three quotes.</p>
           <a className="guide-download" href={guideHref} download>
             Download the guide (PDF)
           </a>

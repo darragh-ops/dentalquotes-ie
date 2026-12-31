@@ -354,3 +354,7 @@ td { font-size: 0.93rem; line-height: 1.5; }
 @media (max-width: 480px) {
   .guide-card-visual { grid-template-columns: 1fr; justify-items: start; }
 }
+.guide-teasers { list-style: none; padding: 0; margin: 0.6rem 0 1.2rem; display: grid; gap: 0.45rem; }
+.guide-teasers li { position: relative; padding-left: 1.4rem; color: var(--ink); font-size: 0.97rem; }
+.guide-teasers li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--forest); }
+.guide-cover-sub { font-family: var(--serif); font-style: italic; font-size: 0.82rem; color: var(--muted); }
