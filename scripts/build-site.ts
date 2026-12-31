@@ -181,6 +181,10 @@ function quiz(p: string, opts: { treatment?: string; location?: string; where?: 
       <p class="eyebrow">Optional</p>
       <h2>Prefer not to ring around clinics yourself?</h2>
       <p>This guide is free to read whether you use our introduction service or contact a clinic directly. If you'd like a written quote from a Dental Council&#8209;registered clinic ${opts.where ?? "in your area"}, you can share a few details below. We introduce you to one local clinic, never a list of five, and never take a commission on your treatment.</p>
+      <div class="quote-perk">
+        <p><strong>Included when you complete the questionnaire:</strong> instant access to the <a href="${p}guides/irish-dental-buyers-guide-2026.pdf">2026 Irish Dental Buyer&rsquo;s Guide &amp; 3-Clinic Quote Worksheet (PDF)</a>.</p>
+        <p><strong>Partner clinic perks &amp; tax relief:</strong> Where our participating partner clinic offers a complimentary initial consultation (normally €50–€100) or a new-patient treatment fee reduction or credit, we include that upfront with your introduction, plus our Med 2 checklist shows how to check if 20% Revenue tax relief applies to your treatment. Offers vary by clinic and are confirmed by the clinic.</p>
+      </div>
       <h3>How the introduction works</h3>
       ${howMatching}
       <p class="quote-small">Clinics pay us a flat marketing fee for introductions, which keeps this guide free. Your details go only to the one clinic, and only with your consent. <a href="${p}privacy/">Privacy &amp; disclosure</a></p>
@@ -265,6 +269,45 @@ const askList = `<ul class="checklist">
   <li>Will you complete and sign Form Med 2 for the parts of my treatment that qualify?</li>
   <li>Is there an interest-free payment plan, and what deposit does it need?</li>
 </ul>`;
+
+
+const GUIDE_PDF_PATH = "guides/irish-dental-buyers-guide-2026.pdf";
+
+function guideCard(p: string, source: string, treatment = ""): string {
+  return `<section class="section guide-section" id="buyers-guide">
+  <div class="wrap">
+    <div class="guide-card-block">
+      <div class="guide-card-copy">
+        <p class="eyebrow">Free 2026 Patient Handbook (PDF)</p>
+        <h2>Download the 2026 Irish Dental Buyer&rsquo;s Guide &amp; 3-Clinic Quote Worksheet (PDF)</h2>
+        <p>A 5-page handbook to keep or print: the hidden extras checklist and how to read a written quote, how Revenue&rsquo;s Med 2 20% tax relief rules apply to each treatment, how to vet a clinic and 10 questions to ask at your consultation, and a printable worksheet for comparing three clinic quotes side by side.</p>
+        <ul class="guide-contents">
+          <li>Hidden extras checklist</li>
+          <li>Med 2 20% tax relief rules</li>
+          <li>10 consultation questions</li>
+          <li>Printable quote comparison sheet</li>
+        </ul>
+        <div data-dq-guide data-base="${p}" data-source="${source}" data-treatment="${treatment}">
+          <noscript><p><a href="${p}${GUIDE_PDF_PATH}">Download the 2026 Irish Dental Buyer&rsquo;s Guide (PDF)</a></p></noscript>
+        </div>
+        <p class="guide-small">Free. We ask for an email only so we know the guide was requested; guide requests are not passed to clinics.</p>
+      </div>
+      <figure class="guide-card-visual">
+        <div class="guide-cover" aria-hidden="true">
+          <span class="guide-cover-brand">DentalQuotes<span>.ie</span></span>
+          <span class="guide-cover-kicker">2026 Patient Handbook</span>
+          <span class="guide-cover-title">How to Choose a Private Dental Clinic &amp; Compare Quotes in Ireland</span>
+          <span class="guide-cover-foot">5 pages &middot; PDF &middot; Includes worksheet</span>
+        </div>
+        <picture>
+          <source srcset="${p}images/mirror-smile.webp" type="image/webp">
+          <img class="guide-photo" src="${p}images/mirror-smile.jpg" alt="A dentist showing a smiling patient her teeth in a mirror after a check-up" width="248" height="203" loading="lazy">
+        </picture>
+      </figure>
+    </div>
+  </div>
+</section>`;
+}
 
 // ---------- PAGES ----------
 const homeFaqs: Faq[] = [
@@ -365,7 +408,7 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
         <h3>The extras that change the total</h3>
         <p>Scans, bone grafts and sinus lifts for implants; refinements and retainers for aligners; temporary veneers and trial smiles for veneers. A good written quote lists each of these, or says plainly that it is included.</p>
       </div>
-      <figure class="figure"><img src="${p}images/treatment-plan.jpg" alt="A dentist holding a shade guide and a clear aligner over a printed treatment plan" width="1152" height="864" loading="lazy"><figcaption>Ask for an itemised written treatment plan before you commit.</figcaption></figure>
+      <figure class="figure figure--native"><picture><source srcset="${p}images/treatment-plan-review.webp" type="image/webp"><img src="${p}images/treatment-plan-review.jpg" alt="A dentist talking a smiling patient through a printed treatment plan" width="726" height="422" loading="lazy"></picture><figcaption>Ask for an itemised written treatment plan before you commit, and take your time reading it.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -381,9 +424,10 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
       ${askList}
       <p class="table-note">You can check any dentist on the <a href="${DENTAL_COUNCIL}" rel="noopener">Dental Council of Ireland</a> register.</p>
     </div>
-    <figure class="figure"><img src="${p}images/natural-smile.jpg" alt="A woman smiling naturally outdoors beside a stone wall on an overcast Irish day" width="1152" height="864" loading="lazy"></figure>
+    <figure class="figure figure--native figure--consult"><picture><source srcset="${p}images/consultation-check.webp" type="image/webp"><img src="${p}images/consultation-check.jpg" alt="A dentist examining a smiling patient in the dental chair during a consultation" width="547" height="365" loading="lazy"></picture><figcaption>A consultation is the right time to ask what the written quote includes.</figcaption></figure>
   </div>
 </section>
+${guideCard(p, "/")}
 <section class="section section-alt">
   <div class="wrap narrow prose">
     <p class="eyebrow">About this guide</p>
@@ -496,6 +540,7 @@ ${estimator("bonding", "Estimate your composite bonding cost")}
     </ul>
   </div>
 </section>
+${guideCard(p, "/composite-bonding/", "bonding")}
 ${faqSection(bondingFaqs, "Composite bonding questions")}
 ${quiz(p, { treatment: "bonding" })}
 ${sources()}
@@ -586,6 +631,7 @@ ${estimator("implants", "Estimate your implant cost")}
     </div>
   </div>
 </section>
+${guideCard(p, "/dental-implants/", "implants")}
 ${faqSection(implantFaqs, "Dental implant questions")}
 ${quiz(p, { treatment: "implants" })}
 ${sources()}
@@ -662,6 +708,7 @@ ${estimator("aligners", "Estimate your Invisalign cost")}
     ${med2Box(p, "Form Med 2 lists orthodontic treatment, described as braces and similar treatments, and Irish clinics routinely certify clear aligner treatment on it. Relief is 20% of what you paid that your insurer did not refund: on €3,500 of aligner treatment, that is €700. If treatment and payments span two tax years, ask for a Med 2 for each year and claim each year separately.")}
   </div>
 </section>
+${guideCard(p, "/invisalign/", "aligners")}
 ${faqSection(alignerFaqs, "Invisalign questions")}
 ${quiz(p, { treatment: "aligners" })}
 ${sources()}
@@ -742,6 +789,7 @@ ${estimator("veneers", "Estimate your veneers cost")}
     ${med2Box(p, "Veneers and etched fillings are listed on Form Med 2, where Revenue describes veneers as a type of crown. Ask your clinic whether it will certify your veneers. On six porcelain veneers costing €4,800, 20% relief would be €960.")}
   </div>
 </section>
+${guideCard(p, "/veneers/", "veneers")}
 ${faqSection(veneerFaqs, "Veneer questions")}
 ${quiz(p, { treatment: "veneers" })}
 ${sources()}
@@ -839,6 +887,7 @@ ${estimator("implants", "Estimate a treatment cost", "Typical Irish price range 
     </ul>
   </div>
 </section>
+${guideCard(p, "/costs/", "")}
 ${faqSection(costFaqs, "Price and payment questions")}
 ${quiz(p, {})}
 ${sources()}
@@ -998,6 +1047,8 @@ const privacy: PageDef = {
       <li>Your quiz answers: treatment of interest, what you want to fix, location and optional area or Eircode, payment preference and timeline.</li>
       <li>Your contact details: full name, Irish mobile number, email and preferred contact method.</li>
       <li>A reference number, the page you used and the time of your enquiry.</li>
+      <li>If you ask us to ask the clinic about new-patient consultation offers or payment plans, that preference.</li>
+      <li>If you request the PDF guide: your email address, an optional treatment of interest, the page you requested it from and the time of the request.</li>
     </ul>
     <p>Please do not include detailed medical history in your enquiry. The clinic will ask what it needs at your consultation.</p>
     <h2>Why we use it and our legal basis</h2>

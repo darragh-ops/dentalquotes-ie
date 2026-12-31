@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { LEAD_WEBHOOK_URL } from "../config";
+import { GUIDE_PDF, postLead } from "./GuideOptIn";
 import {
   BUDGETS,
   CONSENT_TEXT,
@@ -22,6 +22,7 @@ type Props = {
   defaultTreatment?: string;
   defaultLocation?: string;
   privacyHref: string;
+  guideHref: string;
 };
 
 const STEP_TITLES = [
@@ -33,7 +34,7 @@ const STEP_TITLES = [
   "Where should the clinic contact you?",
 ];
 
-export function Quiz({ defaultTreatment, defaultLocation, privacyHref }: Props) {
+export function Quiz({ defaultTreatment, defaultLocation, privacyHref, guideHref }: Props) {
   const [step, setStep] = useState(isTreatment(defaultTreatment) ? 1 : 0);
   const [treatment, setTreatment] = useState(isTreatment(defaultTreatment) ? (defaultTreatment as string) : "");
   const [scope, setScope] = useState("");
@@ -48,6 +49,7 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref }: Props) 
   const [email, setEmail] = useState("");
   const [contactMethod, setContactMethod] = useState("whatsapp");
   const [consent, setConsent] = useState(false);
+  const [askOffers, setAskOffers] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [reference, setReference] = useState("");
@@ -107,6 +109,7 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref }: Props) 
     const ref = makeReference();
     const { score, tier } = scoreLead({ treatment, scope, budget, timeline });
     const payload = {
+      leadType: "quote_request",
       reference: ref,
       submittedAt: new Date().toISOString(),
       tier,
@@ -124,30 +127,14 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref }: Props) 
       contactMethod: labelFor(CONTACT_METHODS, contactMethod),
       consent: true,
       consentText: CONSENT_TEXT,
+      askAboutOffers: askOffers,
       page: window.location.pathname,
       source: "dentalquotes.ie",
     };
 
     setStatus("sending");
-    const webhook = LEAD_WEBHOOK_URL.trim();
     try {
-      if (webhook) {
-        await fetch(webhook, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
-        });
-      } else {
-        console.info("LEAD_WEBHOOK_URL is not set yet. Enquiry kept locally:", payload);
-        try {
-          const saved = JSON.parse(localStorage.getItem("dq-enquiries") || "[]") as unknown[];
-          saved.push(payload);
-          localStorage.setItem("dq-enquiries", JSON.stringify(saved));
-        } catch {
-          // Storage can be unavailable in private browsing; the confirmation still shows.
-        }
-      }
+      await postLead(payload, "dq-enquiries");
       setReference(ref);
       setStatus("done");
     } catch {
@@ -171,6 +158,27 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref }: Props) 
           <li>The service is free for you. There is no obligation to book.</li>
           <li>The clinic gives you its own written quote after an examination.</li>
         </ul>
+        <div className="dq-guide-unlock">
+          <p className="dq-kicker">Your free guide</p>
+          <p>
+            <strong>2026 Irish Dental Buyer&rsquo;s Guide &amp; 3-Clinic Quote Worksheet (PDF).</strong> Hidden extras
+            checklist, Med 2 tax relief rules, 10 consultation questions and a printable sheet for comparing three quotes.
+          </p>
+          <a className="guide-download" href={guideHref} download>
+            Download the guide (PDF)
+          </a>
+        </div>
+        <div className="dq-perk">
+          <p>
+            <strong>Partner clinic perks &amp; tax relief:</strong> Where our participating partner clinic offers a
+            complimentary initial consultation (normally €50–€100) or a new-patient treatment fee reduction or credit, we
+            include that upfront with your introduction, plus our Med 2 checklist shows how to check if 20% Revenue tax
+            relief applies to your treatment.
+          </p>
+          {askOffers ? (
+            <p className="dq-perk-note">We will ask the clinic about any new-patient consultation offers or payment plans it has.</p>
+          ) : null}
+        </div>
       </div>
     );
   }
@@ -257,6 +265,10 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref }: Props) 
               </label>
             ))}
           </fieldset>
+          <label className="dq-consent dq-offers">
+            <input type="checkbox" checked={askOffers} onChange={(event) => setAskOffers(event.target.checked)} />
+            <span>Ask the clinic about available new-patient consultation offers or payment plans</span>
+          </label>
           <label className="dq-consent">
             <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
             <span>{CONSENT_TEXT}</span>
