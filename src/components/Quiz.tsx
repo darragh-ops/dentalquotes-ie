@@ -153,7 +153,7 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref, guideHref
         <p>
           Your reference is <strong>{reference}</strong>. We aim to be in touch by{" "}
           {labelFor(CONTACT_METHODS, contactMethod).toLowerCase()} within one working day to confirm a few details,
-          then introduce you to <strong>one</strong> Dental Council–registered clinic near you.
+          then introduce you to <strong>one</strong> Dental Council registered clinic near you.
         </p>
         <ul>
           <li>Your details go to one clinic only, never a list of clinics.</li>
@@ -173,7 +173,7 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref, guideHref
         <div className="dq-perk">
           <p>
             <strong>Partner clinic perks &amp; tax relief:</strong> Where our participating partner clinic offers a
-            complimentary initial consultation (normally €50–€100) or a new-patient treatment fee reduction or credit, we
+            complimentary initial consultation (normally €50 to €100) or a new-patient treatment fee reduction or credit, we
             include that upfront with your introduction, plus our Med 2 checklist shows how to check if 20% Revenue tax
             relief applies to your treatment.
           </p>
@@ -287,7 +287,7 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref, guideHref
 
       <p className="dq-disclosure">
         DentalQuotes.ie is an independent guide with an optional introduction service. We pass your enquiry to{" "}
-        <strong>one</strong> vetted, Dental Council–registered clinic in your area, never to five. It is free for
+        <strong>one</strong> vetted, Dental Council registered clinic in your area, never to five. It is free for
         patients. Clinics pay us a flat marketing fee, never a commission on your treatment.{" "}
         <a href={privacyHref}>Privacy &amp; disclosure</a>
       </p>

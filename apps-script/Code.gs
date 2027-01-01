@@ -1,5 +1,5 @@
-// DentalQuotes.ie — lead logging web app.
-// 1. Create a Google Sheet called "DentalQuotes.ie — Leads".
+// DentalQuotes.ie lead logging web app.
+// 1. Create a Google Sheet called "DentalQuotes.ie Leads".
 // 2. Extensions → Apps Script, paste this file, save.
 // 3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
 // 4. Copy the /exec URL into src/config.ts (LEAD_WEBHOOK_URL), rebuild and redeploy the site.
@@ -61,13 +61,13 @@ function doPost(e) {
       "",
       "guide_download",
       "",
-      data.consent ? "Yes — " + cell(data.consentText || "Send me the PDF guide") : "No",
+      data.consent ? "Yes: " + cell(data.consentText || "Send me the PDF guide") : "No",
     ]);
 
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
       subject: "DentalQuotes guide download: " + (data.email || "no email") +
-        (data.treatment ? " — " + data.treatment : ""),
+        (data.treatment ? ": " + data.treatment : ""),
       body: [
         "New PDF guide request from dentalquotes.ie",
         "",
@@ -75,7 +75,7 @@ function doPost(e) {
         "Email: " + (data.email || ""),
         "Treatment: " + (data.treatment || "not specified"),
         "Page: " + (data.sourcePage || ""),
-        "Consent: " + (data.consent ? "Yes — Send me the PDF guide" : "No"),
+        "Consent: " + (data.consent ? "Yes: Send me the PDF guide" : "No"),
         "Submitted: " + (data.submittedAt || new Date().toISOString()),
         "",
         "Guide requests are not passed to clinics.",
@@ -100,7 +100,7 @@ function doPost(e) {
     cell(data.phone),
     cell(data.email),
     cell(data.contactMethod),
-    data.consent ? "Yes — " + cell(data.consentText) : "No",
+    data.consent ? "Yes: " + cell(data.consentText) : "No",
     cell(data.page),
     cell(data.source || "dentalquotes.ie"),
     "New",
@@ -114,8 +114,8 @@ function doPost(e) {
   var tier = data.tier || "Untiered";
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
-    subject: "[" + tier + "] DentalQuotes enquiry: " + (data.fullName || "unnamed") + " — " +
-      (data.treatment || "treatment n/a") + " — " + (data.location || "location n/a"),
+    subject: "[" + tier + "] DentalQuotes enquiry: " + (data.fullName || "unnamed") + " | " +
+      (data.treatment || "treatment n/a") + " | " + (data.location || "location n/a"),
     body: [
       "New enquiry from dentalquotes.ie",
       "",

@@ -180,16 +180,16 @@ function quiz(p: string, opts: { treatment?: string; location?: string; where?: 
   <div class="wrap quote-grid">
     <div class="quote-intro">
       <p class="eyebrow">Local clinic introduction</p>
-      <h2>We&rsquo;ll put you in touch with the right local clinic — with clear pricing so you don&rsquo;t overpay</h2>
+      <h2>We&rsquo;ll put you in touch with the right local clinic, with clear pricing so you don&rsquo;t overpay</h2>
       <p class="quote-lead">Share a few details and we introduce you to one Dental Council&#8209;registered clinic ${opts.where ?? "in your area"}, so you can see a clear written quote before you commit. This guide stays free to read whether you use the introduction or contact a clinic yourself.</p>
       <ul class="value-list">
-        <li><strong>Reputable, Dental Council–registered clinics.</strong> Vetted Irish practices only.</li>
+        <li><strong>Reputable, Dental Council registered clinics.</strong> Vetted Irish practices only.</li>
         <li><strong>Upfront, itemised written quotes.</strong> Know the real total cost, including Form Med 2 tax relief where eligible, before sitting in the chair, with no surprise add-ons.</li>
         <li><strong>One local match, zero spam.</strong> Introduced to one suitable clinic in your area, never passed to a call centre.</li>
       </ul>
       <div class="quote-perk">
         <p><strong>Included when you complete the questionnaire:</strong> instant access to <a href="${p}guides/irish-dental-buyers-guide-2026.pdf">5 Costly Mistakes Irish Patients Make When Choosing a Dental Clinic (2026 PDF)</a>.</p>
-        <p><strong>Partner clinic perks &amp; tax relief:</strong> Where our participating partner clinic offers a complimentary initial consultation (normally €50–€100) or a new-patient treatment fee reduction or credit, we include that upfront with your introduction, plus our Med 2 checklist shows how to check if 20% Revenue tax relief applies to your treatment. Offers vary by clinic and are confirmed by the clinic.</p>
+        <p><strong>Partner clinic perks &amp; tax relief:</strong> Where our participating partner clinic offers a complimentary initial consultation (normally €50 to €100) or a new-patient treatment fee reduction or credit, we include that upfront with your introduction, plus our Med 2 checklist shows how to check if 20% Revenue tax relief applies to your treatment. Offers vary by clinic and are confirmed by the clinic.</p>
       </div>
       <h3>How the introduction works</h3>
       ${howMatching}
@@ -316,9 +316,9 @@ function guideCard(p: string, source: string, treatment = ""): string {
 
 // ---------- PAGES ----------
 const homeFaqs: Faq[] = [
-  { q: "How much does private dental treatment cost in Ireland?", a: "Typical 2026 ranges from Irish clinics that publish prices: composite bonding €175–€350 per tooth, a single dental implant with crown €3,000–€3,500, a fixed full arch (All-on-4) €12,000–€18,000 per arch, Invisalign or clear aligners €2,500–€4,500 per case, and porcelain veneers €650–€1,200 per tooth. Always check what a quote includes." },
+  { q: "How much does private dental treatment cost in Ireland?", a: "Typical 2026 ranges from Irish clinics that publish prices: composite bonding €175 to €350 per tooth, a single dental implant with crown €3,000 to €3,500, a fixed full arch (All-on-4) €12,000 to €18,000 per arch, Invisalign or clear aligners €2,500 to €4,500 per case, and porcelain veneers €650 to €1,200 per tooth. Always check what a quote includes." },
   { q: "Can I claim tax back on dental treatment?", a: "Often, yes. Revenue gives 20% income tax relief on non-routine dental treatment listed on Form Med 2, such as crowns, veneers, orthodontic treatment (including clear aligners) and bridgework. Your dentist signs the Med 2 and you claim through myAccount. Routine work such as fillings, scaling, extractions and dentures does not qualify." },
-  { q: "Why is one clinic's implant price so much lower than another's?", a: "Usually because the quotes cover different things. A 'from €1,800' implant price is often the implant placement only, while an itemised all-in price of €3,000–€3,500 includes the abutment and crown. Scans, bone grafting or a sinus lift can be extra. Ask for an itemised written quote." },
+  { q: "Why is one clinic's implant price so much lower than another's?", a: "Usually because the quotes cover different things. A 'from €1,800' implant price is often the implant placement only, while an itemised all-in price of €3,000 to €3,500 includes the abutment and crown. Scans, bone grafting or a sinus lift can be extra. Ask for an itemised written quote." },
   { q: "Is DentalQuotes.ie a dental clinic?", a: "No. It is an independent guide to private dental costs. We do not examine patients or provide treatment. If you ask us to, we introduce you to one Dental Council-registered clinic in your area, and that clinic examines you and gives you its own written quote." },
   { q: "How is the guide paid for?", a: "Partner clinics pay us a flat marketing fee when we introduce a patient who asked to be introduced. We never take a percentage or commission on your treatment, so the price you pay is the clinic's normal price. Reading the guide costs nothing and you never have to use the introduction service." },
   { q: "Do you arrange treatment abroad?", a: "No. We only cover clinics in Ireland that are registered with the Dental Council of Ireland, so aftercare is local if you need it." },
@@ -326,10 +326,10 @@ const homeFaqs: Faq[] = [
 
 type Guide = { href: string; name: string; price: string; unit: string; lasts: string; good: string; watch: string; summary: string };
 const GUIDES: Guide[] = [
-  { href: "composite-bonding/", name: "Composite bonding", price: "€175–€350", unit: "per tooth", lasts: "Around 5–8 years with care", good: "Usually one visit, with little or no drilling of the natural tooth", watch: "Composite can chip and stain, and it does not whiten", summary: "Tooth-coloured resin shaped onto chipped, gapped or uneven front teeth." },
-  { href: "dental-implants/", name: "Dental implants", price: "€3,000–€3,500", unit: "single implant with crown", lasts: "The implant can last many years; crowns may need replacing over time", good: "Replaces a missing tooth without grinding down the teeth either side", watch: "'From €1,800' prices are often placement only; grafting adds cost and months", summary: "A titanium post, abutment and crown replacing a missing tooth, or four implants carrying a full arch." },
-  { href: "invisalign/", name: "Invisalign &amp; clear aligners", price: "€2,500–€4,500", unit: "per case", lasts: "Results depend on wearing retainers long-term", good: "Listed on Form Med 2 as orthodontic treatment, so 20% relief usually applies", watch: "Check how many refinements and which retainers the price includes", summary: "Removable clear trays that move teeth gradually, usually over several months." },
-  { href: "veneers/", name: "Veneers", price: "€650–€1,200", unit: "porcelain, per tooth", lasts: "Porcelain usually outlasts composite", good: "Durable, stain-resistant colour and shape; veneers are listed on Med 2", watch: "Porcelain usually means removing some enamel, so it is not easily reversed", summary: "Thin porcelain or composite facings bonded over the front of teeth. Composite veneers €250–€420 a tooth." },
+  { href: "composite-bonding/", name: "Composite bonding", price: "€175 to €350", unit: "per tooth", lasts: "Around 5 to 8 years with care", good: "Usually one visit, with little or no drilling of the natural tooth", watch: "Composite can chip and stain, and it does not whiten", summary: "Tooth-coloured resin shaped onto chipped, gapped or uneven front teeth." },
+  { href: "dental-implants/", name: "Dental implants", price: "€3,000 to €3,500", unit: "single implant with crown", lasts: "The implant can last many years; crowns may need replacing over time", good: "Replaces a missing tooth without grinding down the teeth either side", watch: "'From €1,800' prices are often placement only; grafting adds cost and months", summary: "A titanium post, abutment and crown replacing a missing tooth, or four implants carrying a full arch." },
+  { href: "invisalign/", name: "Invisalign &amp; clear aligners", price: "€2,500 to €4,500", unit: "per case", lasts: "Results depend on wearing retainers long-term", good: "Listed on Form Med 2 as orthodontic treatment, so 20% relief usually applies", watch: "Check how many refinements and which retainers the price includes", summary: "Removable clear trays that move teeth gradually, usually over several months." },
+  { href: "veneers/", name: "Veneers", price: "€650 to €1,200", unit: "porcelain, per tooth", lasts: "Porcelain usually outlasts composite", good: "Durable, stain-resistant colour and shape; veneers are listed on Med 2", watch: "Porcelain usually means removing some enamel, so it is not easily reversed", summary: "Thin porcelain or composite facings bonded over the front of teeth. Composite veneers €250 to €420 a tooth." },
 ];
 function guideCards(p: string): string {
   return `<div class="guides">${GUIDES.map((g) => `<article class="guide">
@@ -381,14 +381,38 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
       <h2>Two clear ways to get a fair local price</h2>
       <p class="lede">People overpay when a treatment plan is vague: the headline figure leaves out the scan, the crown, or the retainer, and the extras appear later. An itemised written quote from one reputable local clinic is the simplest way to see the real total before you commit.</p>
     </div>
+    <div class="vetting" id="vetting-standards">
+      <p class="eyebrow">Who we work with</p>
+      <h3>Who we put you in touch with: our clinic vetting standards</h3>
+      <p class="vetting-intro">When you request a quote, we only reach out to independent Irish private practices that meet clear registration and pricing standards.</p>
+      <ul class="vetting-grid">
+        <li class="vetting-badge">
+          <span class="vetting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+          <div><strong>Dental Council of Ireland Register</strong><p>Every clinic we introduce is checked against the official Dental Council register.</p></div>
+        </li>
+        <li class="vetting-badge">
+          <span class="vetting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg></span>
+          <div><strong>Revenue Form Med 2 Receipts</strong><p>Practices that issue signed Form Med 2 receipts so you can claim 20% tax relief on qualifying treatments.</p></div>
+        </li>
+        <li class="vetting-badge">
+          <span class="vetting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V6l8-3 8 3v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg></span>
+          <div><strong>Established Irish Private Clinics</strong><p>Vetted local practices across Ireland, never overseas brokers or call centres.</p></div>
+        </li>
+        <li class="vetting-badge">
+          <span class="vetting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10l1.2 1.2 2-2.2M13.5 10.2H16M8.5 15l1.2 1.2 2-2.2M13.5 15.2H16"/></svg></span>
+          <div><strong>Itemised Written Quotes Upfront</strong><p>Clear breakdown of consultation, lab, and treatment fees before you commit to any work.</p></div>
+        </li>
+      </ul>
+      <p class="vetting-note">Independent Irish dental pricing guide and clinic matching service. Not affiliated with the Dental Council of Ireland or Revenue.</p>
+    </div>
     <div class="trust-grid">
       <div class="trust-card">
         <h3>Why a local introduction helps</h3>
-        <p>We put you in touch with one Dental Council–registered clinic in your area, so you can compare an upfront, itemised written quote, including Form Med 2 tax relief where it applies, before sitting in the chair.</p>
+        <p>We put you in touch with one Dental Council registered clinic in your area, so you can compare an upfront, itemised written quote, including Form Med 2 tax relief where it applies, before sitting in the chair.</p>
       </div>
       <div class="trust-card trust-card--note">
         <h3>Why timing matters</h3>
-        <p>Reputable Irish private clinics often have 3–6 week waitlists for implant, bonding, or orthodontic consultations. Getting an itemised written plan early lets you compare fair local pricing and confirm Form Med 2 (20% tax relief) eligibility before committing.</p>
+        <p>Reputable Irish private clinics often have 3 to 6 week waitlists for implant, bonding, or orthodontic consultations. Getting an itemised written plan early lets you compare fair local pricing and confirm Form Med 2 (20% tax relief) eligibility before committing.</p>
       </div>
     </div>
     <div class="fit-grid">
@@ -398,7 +422,7 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
       </div>
       <div class="fit-card fit-no">
         <h3>Who this is not for</h3>
-        <p>Same-day dental emergencies or toothaches — phone your nearest local dentist directly — or bargain overseas dental-tourism packages.</p>
+        <p>Same-day dental emergencies or toothaches (phone your nearest local dentist directly), or bargain overseas dental-tourism packages.</p>
       </div>
     </div>
     <div class="choice-heads">
@@ -417,11 +441,11 @@ ${guideCard(p, "/")}
     ${table(
       ["Treatment", "Typical 2026 price", "Usually included", "Common extras to watch for", "Revenue Med 2"],
       [
-        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€175–€350 per tooth<br>€1,050–€2,100 for six front teeth", "Shade matching, building up and shaping the composite, polishing.", "Consultation (often €50–€65, free at some clinics); whitening first if you want a brighter shade (about €295–€390).", "Usually treated as cosmetic. Do not assume relief; ask your dentist."],
-        [`<a href="${p}dental-implants/">Single dental implant</a>`, "€3,000–€3,500 with crown", "Implant, abutment and crown, when the quote is itemised all-in.", "3D scan; bone graft (€500–€1,500); sinus lift (€800–€2,500). 'From €1,800' is often placement only.", "Depends on the case. Crowns are listed; implants only in specific cases."],
-        [`<a href="${p}dental-implants/#full-arch">Full arch (All-on-4)</a>`, "€12,000–€18,000 per arch", "Four implants carrying a fixed bridge of teeth, planning and scans.", "Extractions, a temporary bridge, grafting. Each arch is quoted separately.", "Depends on the case. Ask what can be certified."],
-        [`<a href="${p}invisalign/">Invisalign / clear aligners</a>`, "€2,500–€4,500 per case", "Aligners and progress reviews.", "Refinement rounds, retainers, whitening add-ons. Some clinics price per arch (€2,500–€3,500).", "Yes. Orthodontic treatment is listed on Form Med 2."],
-        [`<a href="${p}veneers/">Porcelain &amp; composite veneers</a>`, "Porcelain €650–€1,200 per tooth<br>Composite €250–€420 per tooth", "Preparation, lab-made porcelain or E.max (two or more visits) or chairside composite.", "Temporary veneers, trial smile, whitening of other teeth first.", "Veneers are listed on Form Med 2."],
+        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€175 to €350 per tooth<br>€1,050 to €2,100 for six front teeth", "Shade matching, building up and shaping the composite, polishing.", "Consultation (often €50 to €65, free at some clinics); whitening first if you want a brighter shade (about €295 to €390).", "Usually treated as cosmetic. Do not assume relief; ask your dentist."],
+        [`<a href="${p}dental-implants/">Single dental implant</a>`, "€3,000 to €3,500 with crown", "Implant, abutment and crown, when the quote is itemised all-in.", "3D scan; bone graft (€500 to €1,500); sinus lift (€800 to €2,500). 'From €1,800' is often placement only.", "Depends on the case. Crowns are listed; implants only in specific cases."],
+        [`<a href="${p}dental-implants/#full-arch">Full arch (All-on-4)</a>`, "€12,000 to €18,000 per arch", "Four implants carrying a fixed bridge of teeth, planning and scans.", "Extractions, a temporary bridge, grafting. Each arch is quoted separately.", "Depends on the case. Ask what can be certified."],
+        [`<a href="${p}invisalign/">Invisalign / clear aligners</a>`, "€2,500 to €4,500 per case", "Aligners and progress reviews.", "Refinement rounds, retainers, whitening add-ons. Some clinics price per arch (€2,500 to €3,500).", "Yes. Orthodontic treatment is listed on Form Med 2."],
+        [`<a href="${p}veneers/">Porcelain &amp; composite veneers</a>`, "Porcelain €650 to €1,200 per tooth<br>Composite €250 to €420 per tooth", "Preparation, lab-made porcelain or E.max (two or more visits) or chairside composite.", "Temporary veneers, trial smile, whitening of other teeth first.", "Veneers are listed on Form Med 2."],
       ],
       `Full breakdown, payment options and the Med 2 calculator in the <a href="${p}costs/">2026 Ireland price guide</a>. Prices checked ${updated}.`,
     )}
@@ -495,16 +519,16 @@ ${sources()}
 const bondingFaqs: Faq[] = [
   { q: "How much does composite bonding cost in Ireland?", a: "Typically €175 to €350 per tooth for full bonding, and €150 to €300 per tooth for edge bonding. Six upper front teeth usually come to about €1,050 to €2,100. A consultation is often €50 to €65, and free at some clinics." },
   { q: "How long does composite bonding last?", a: "Usually around five to eight years, sometimes longer with good care. Composite can chip and stain over time, and edges may need polishing or repair. Porcelain veneers generally last longer." },
-  { q: "Is composite bonding cheaper than veneers?", a: "Yes. Composite costs roughly a quarter to a third of porcelain per tooth (€175–€350 against €650–€1,200), is usually done in one visit, and normally needs little or no drilling of the natural tooth." },
+  { q: "Is composite bonding cheaper than veneers?", a: "Yes. Composite costs roughly a quarter to a third of porcelain per tooth (€175 to €350 against €650 to €1,200), is usually done in one visit, and normally needs little or no drilling of the natural tooth." },
   { q: "Can I get tax relief on composite bonding?", a: "Composite bonding is usually treated as cosmetic. Revenue's Form Med 2 lists veneers and etched fillings but excludes ordinary fillings, so whether any part of your treatment can be certified is a decision for your dentist. Do not assume relief." },
   { q: "Does composite bonding damage your teeth?", a: "Bonding is usually additive: composite is built onto the tooth surface, with little or no enamel removed. Your dentist will explain what preparation, if any, your case needs." },
   { q: "Can bonded teeth be whitened?", a: "Composite does not whiten. If you want brighter teeth, whitening is normally done first and the composite is then matched to the new shade. A dentist's take-home whitening kit is typically about €295 to €390." },
 ];
 const bonding: PageDef = {
   path: "composite-bonding/",
-  title: "Composite Bonding Ireland: Cost Per Tooth 2026 (€175–€350) | DentalQuotes.ie",
+  title: "Composite Bonding Ireland: Cost Per Tooth 2026 (€175 to €350) | DentalQuotes.ie",
   description:
-    "Composite bonding in Ireland costs about €175–€350 per tooth in 2026. See full-smile prices, what is included, bonding vs veneers, how long it lasts, and what to ask before you book.",
+    "Composite bonding in Ireland costs about €175 to €350 per tooth in 2026. See full-smile prices, what is included, bonding vs veneers, how long it lasts, and what to ask before you book.",
   crumbs: [{ name: "Home", path: "" }, { name: "Composite bonding", path: "composite-bonding/" }],
   faqs: bondingFaqs,
   body: (p) => `
@@ -518,11 +542,11 @@ const bonding: PageDef = {
       <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#faq">Common questions</a></nav>
     </div>
     <aside class="glance"><p class="glance-title">At a glance</p>
-      ${priceStat({ figure: "€175–€350", unit: "per tooth", detail: "Six upper front teeth usually <strong>€1,050–€2,100</strong>. Edge bonding €150–€300 a tooth. No VAT.", med2: "Usually cosmetic: ask about Med 2", kind: "cosmetic" })}
+      ${priceStat({ figure: "€175 to €350", unit: "per tooth", detail: "Six upper front teeth usually <strong>€1,050 to €2,100</strong>. Edge bonding €150 to €300 a tooth. No VAT.", med2: "Usually cosmetic: ask about Med 2", kind: "cosmetic" })}
       <ul class="facts">
         <li>Usually one visit, little or no drilling</li>
         <li>Lasts around five to eight years with care</li>
-        <li>Consultation often €50–€65, free at some clinics</li>
+        <li>Consultation often €50 to €65, free at some clinics</li>
       </ul>
     </aside>
   </div>
@@ -534,13 +558,13 @@ ${estimator("bonding", "Estimate your composite bonding cost")}
     ${table(
       ["How many teeth", "Full bonding", "Edge bonding", "Typical reason"],
       [
-        ["1 tooth", "€175–€350", "€150–€300", "A chip or worn corner"],
-        ["2 teeth", "€350–€700", "€300–€600", "A gap between the front teeth"],
-        ["4 teeth", "€700–€1,400", "€600–€1,200", "Shape and small gaps in the middle four"],
-        ["6 teeth", "€1,050–€2,100", "€900–€1,800", "The upper teeth that show when you smile"],
-        ["8 teeth", "€1,400–€2,800", "€1,200–€2,400", "A wide smile, out to the premolars"],
+        ["1 tooth", "€175 to €350", "€150 to €300", "A chip or worn corner"],
+        ["2 teeth", "€350 to €700", "€300 to €600", "A gap between the front teeth"],
+        ["4 teeth", "€700 to €1,400", "€600 to €1,200", "Shape and small gaps in the middle four"],
+        ["6 teeth", "€1,050 to €2,100", "€900 to €1,800", "The upper teeth that show when you smile"],
+        ["8 teeth", "€1,400 to €2,800", "€1,200 to €2,400", "A wide smile, out to the premolars"],
       ],
-      "Regional ranges per tooth: Dublin €180–€325, Cork €150–€350, Galway €250–€350, Limerick €175–€300. There is no VAT on dental treatment.",
+      "Regional ranges per tooth: Dublin €180 to €325, Cork €150 to €350, Galway €250 to €350, Limerick €175 to €300. There is no VAT on dental treatment.",
     )}
   </div>
 </section>
@@ -555,9 +579,9 @@ ${estimator("bonding", "Estimate your composite bonding cost")}
       </ul>
       <h3>What can add to the bill</h3>
       <ul>
-        <li><strong>Consultation:</strong> often €50–€65, sometimes deducted if you go ahead</li>
-        <li><strong>Whitening first:</strong> about €295–€390 for a dentist's take-home kit, because composite does not whiten afterwards</li>
-        <li><strong>Night guard:</strong> €150–€350 if you grind your teeth</li>
+        <li><strong>Consultation:</strong> often €50 to €65, sometimes deducted if you go ahead</li>
+        <li><strong>Whitening first:</strong> about €295 to €390 for a dentist's take-home kit, because composite does not whiten afterwards</li>
+        <li><strong>Night guard:</strong> €150 to €350 if you grind your teeth</li>
         <li><strong>Repairs and polishing</strong> over the years</li>
       </ul>
     </div>
@@ -570,10 +594,10 @@ ${estimator("bonding", "Estimate your composite bonding cost")}
     ${table(
       ["", "Composite bonding", "Porcelain veneers"],
       [
-        ["Price per tooth", "€175–€350", "€650–€1,200"],
+        ["Price per tooth", "€175 to €350", "€650 to €1,200"],
         ["Visits", "Usually one", "Two or more (lab-made)"],
         ["Tooth preparation", "Little or none", "A thin layer of enamel is usually removed"],
-        ["Typical lifespan", "Around 5–8 years", "Around 12–15+ years"],
+        ["Typical lifespan", "Around 5 to 8 years", "Around 12 to 15+ years"],
         ["Stain resistance", "Can stain over time", "Highly stain resistant"],
         ["Repairs", "Easy to repair or top up", "A chipped veneer is usually replaced"],
       ],
@@ -609,7 +633,7 @@ const implants: PageDef = {
   path: "dental-implants/",
   title: "Dental Implants Cost Ireland 2026: Single & All-on-4 Prices | DentalQuotes.ie",
   description:
-    "Dental implants in Ireland: about €3,000–€3,500 for a single implant with crown and €12,000–€18,000 per arch for All-on-4 (2026). Staged timeline, hidden extras and Med 2 tax relief explained.",
+    "Dental implants in Ireland: about €3,000 to €3,500 for a single implant with crown and €12,000 to €18,000 per arch for All-on-4 (2026). Staged timeline, hidden extras and Med 2 tax relief explained.",
   crumbs: [{ name: "Home", path: "" }, { name: "Dental implants", path: "dental-implants/" }],
   faqs: implantFaqs,
   body: (p) => `
@@ -623,7 +647,7 @@ const implants: PageDef = {
       <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
     </div>
     <aside class="glance"><p class="glance-title">At a glance</p>
-      ${priceStat({ figure: "€3,000–€3,500", unit: "single implant + crown", detail: "Itemised all-in price. \"From €1,800\" is usually placement only. All-on-4 <strong>€12,000–€18,000 per arch</strong>.", med2: "Med 2: depends on the case", kind: "depends" })}
+      ${priceStat({ figure: "€3,000 to €3,500", unit: "single implant + crown", detail: "Itemised all-in price. \"From €1,800\" is usually placement only. All-on-4 <strong>€12,000 to €18,000 per arch</strong>.", med2: "Med 2: depends on the case", kind: "depends" })}
       <ul class="facts">
         <li>Ask whether "from" prices include the crown</li>
         <li>Grafting, if needed, is usually extra</li>
@@ -639,11 +663,11 @@ ${estimator("implants", "Estimate your implant cost")}
     ${table(
       ["Treatment", "Typical price", "Notes"],
       [
-        ["Single implant, all-in", "€3,000–€3,500", "Implant, abutment and crown. Dublin quotes range from about €1,800 (placement only) to €5,500 for complex cases."],
-        ["Implant placement only", "From about €1,650–€1,800", "The abutment and crown are charged separately, often €1,350+ for the crown."],
-        ["Bone graft", "€500–€1,500", "Only if the bone has shrunk. Confirmed after a 3D (CBCT) scan."],
-        ["Sinus lift", "€800–€2,500", "Sometimes needed for upper back teeth."],
-        ["Full arch on 4 implants (All-on-4)", "€12,000–€18,000 per arch", "Fixed teeth on four implants. Both arches quoted individually."],
+        ["Single implant, all-in", "€3,000 to €3,500", "Implant, abutment and crown. Dublin quotes range from about €1,800 (placement only) to €5,500 for complex cases."],
+        ["Implant placement only", "From about €1,650 to €1,800", "The abutment and crown are charged separately, often €1,350+ for the crown."],
+        ["Bone graft", "€500 to €1,500", "Only if the bone has shrunk. Confirmed after a 3D (CBCT) scan."],
+        ["Sinus lift", "€800 to €2,500", "Sometimes needed for upper back teeth."],
+        ["Full arch on 4 implants (All-on-4)", "€12,000 to €18,000 per arch", "Fixed teeth on four implants. Both arches quoted individually."],
         ["Three-unit bridge (comparison)", "About €2,700", "Cheaper and quicker, but the teeth either side are prepared."],
       ],
       "Typical ranges from published Irish clinic prices, checked " + updated + ". Some Irish health plans contribute a few hundred euro towards the crown.",
@@ -700,7 +724,7 @@ const aligners: PageDef = {
   path: "invisalign/",
   title: "Invisalign Cost Ireland 2026: Clear Aligner Prices & Med 2 Relief | DentalQuotes.ie",
   description:
-    "Invisalign and clear aligners in Ireland typically cost €2,500–€4,500 in 2026. Treatment tiers, per-arch pricing, payment plans and 20% Med 2 tax relief explained.",
+    "Invisalign and clear aligners in Ireland typically cost €2,500 to €4,500 in 2026. Treatment tiers, per-arch pricing, payment plans and 20% Med 2 tax relief explained.",
   crumbs: [{ name: "Home", path: "" }, { name: "Invisalign & clear aligners", path: "invisalign/" }],
   faqs: alignerFaqs,
   body: (p) => `
@@ -714,10 +738,10 @@ const aligners: PageDef = {
       <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
     </div>
     <aside class="glance"><p class="glance-title">At a glance</p>
-      ${priceStat({ figure: "€2,500–€4,500", unit: "per case", detail: "Some clinics price per arch (€2,500–€3,500). Ask which retainers and refinements are included.", med2: "Med 2: orthodontic, 20% relief", kind: "yes" })}
+      ${priceStat({ figure: "€2,500 to €4,500", unit: "per case", detail: "Some clinics price per arch (€2,500 to €3,500). Ask which retainers and refinements are included.", med2: "Med 2: orthodontic, 20% relief", kind: "yes" })}
       <ul class="facts">
         <li>Many clinics offer monthly payment plans</li>
-        <li>Often 6–18 months of treatment</li>
+        <li>Often 6 to 18 months of treatment</li>
         <li>Retainers keep the result: check what they cost</li>
       </ul>
     </aside>
@@ -730,9 +754,9 @@ ${estimator("aligners", "Estimate your Invisalign cost")}
     ${table(
       ["Option", "Typical price", "What drives the price"],
       [
-        ["Clear aligners, typical range", "€2,500–€4,500", "How much movement is needed and how many aligners."],
-        ["Per-arch pricing (specialist)", "€2,500–€3,500 per arch", "One arch or both, and case complexity."],
-        ["Specialist orthodontic consultation", "Free–€150", "Some include digital scans and a written plan."],
+        ["Clear aligners, typical range", "€2,500 to €4,500", "How much movement is needed and how many aligners."],
+        ["Per-arch pricing (specialist)", "€2,500 to €3,500 per arch", "One arch or both, and case complexity."],
+        ["Specialist orthodontic consultation", "Free to €150", "Some include digital scans and a written plan."],
         ["Replacement retainers", "About €150 each, €250 a pair", "Retainers are worn long term after treatment."],
         ["Fixed braces (comparison)", "From about €2,500", "Metal braces can be a lower-cost option for some cases."],
       ],
@@ -776,7 +800,7 @@ const veneers: PageDef = {
   path: "veneers/",
   title: "Veneers Ireland 2026: Porcelain vs Composite Cost Per Tooth | DentalQuotes.ie",
   description:
-    "Veneers in Ireland cost about €650–€1,200 per tooth for porcelain and €250–€420 for composite in 2026. Compare durability, full-smile prices and Med 2 relief.",
+    "Veneers in Ireland cost about €650 to €1,200 per tooth for porcelain and €250 to €420 for composite in 2026. Compare durability, full-smile prices and Med 2 relief.",
   crumbs: [{ name: "Home", path: "" }, { name: "Veneers", path: "veneers/" }],
   faqs: veneerFaqs,
   body: (p) => `
@@ -790,7 +814,7 @@ const veneers: PageDef = {
       <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
     </div>
     <aside class="glance"><p class="glance-title">At a glance</p>
-      ${priceStat({ figure: "€650–€1,200", unit: "porcelain, per tooth", detail: "E.max €750–€1,050. Composite veneers <strong>€250–€420</strong> a tooth. No VAT.", med2: "Med 2: veneers are listed", kind: "yes" })}
+      ${priceStat({ figure: "€650 to €1,200", unit: "porcelain, per tooth", detail: "E.max €750 to €1,050. Composite veneers <strong>€250 to €420</strong> a tooth. No VAT.", med2: "Med 2: veneers are listed", kind: "yes" })}
       <ul class="facts">
         <li>Most smiles involve four to eight upper teeth</li>
         <li>Porcelain: two or more visits, lab-made</li>
@@ -806,10 +830,10 @@ ${estimator("veneers", "Estimate your veneers cost")}
     ${table(
       ["Number of teeth", "Composite veneers", "Porcelain / E.max veneers"],
       [
-        ["1 tooth", "€250–€420", "€650–€1,200"],
-        ["4 upper front teeth", "€950–€1,600", "€2,500–€4,800"],
-        ["6 upper front teeth", "€1,450–€2,350", "€3,750–€7,200"],
-        ["8 upper teeth", "€1,850–€3,050", "€4,900–€9,600"],
+        ["1 tooth", "€250 to €420", "€650 to €1,200"],
+        ["4 upper front teeth", "€950 to €1,600", "€2,500 to €4,800"],
+        ["6 upper front teeth", "€1,450 to €2,350", "€3,750 to €7,200"],
+        ["8 upper teeth", "€1,850 to €3,050", "€4,900 to €9,600"],
       ],
       "Typical ranges from published Dublin and Cork clinic prices, checked " + updated + ". Hand-layered feldspathic porcelain sits at the top of the range.",
     )}
@@ -821,9 +845,9 @@ ${estimator("veneers", "Estimate your veneers cost")}
     ${table(
       ["", "Composite veneers", "Porcelain / E.max veneers"],
       [
-        ["Price per tooth", "€250–€420", "€650–€1,200"],
+        ["Price per tooth", "€250 to €420", "€650 to €1,200"],
         ["Made", "Sculpted in the chair, usually one visit", "In a dental laboratory, fitted at a later visit"],
-        ["Typical lifespan", "Around 5–8 years", "Around 12–15+ years"],
+        ["Typical lifespan", "Around 5 to 8 years", "Around 12 to 15+ years"],
         ["Look", "Good, can dull over time", "Natural translucency, holds its colour"],
         ["Preparation", "Often minimal", "A thin layer of enamel is usually removed"],
         ["Repairs", "Can be repaired in the chair", "A damaged veneer is usually replaced"],
@@ -884,12 +908,12 @@ const costs: PageDef = {
     ${table(
       ["Treatment", "Typical 2026 price", "Typical lifespan", "Visits", "On Form Med 2?"],
       [
-        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€175–€350 per tooth", "Around 5–8 years", "Usually one", "Usually cosmetic; ask your dentist"],
-        [`<a href="${p}dental-implants/">Single implant + crown</a>`, "€3,000–€3,500", "Many years with care", "Several, over months", "Crowns listed; implants in specific cases"],
-        [`<a href="${p}dental-implants/#full-arch">All-on-4 full arch</a>`, "€12,000–€18,000 per arch", "Many years with care", "Several, over months", "Depends on the case"],
-        [`<a href="${p}invisalign/">Invisalign / clear aligners</a>`, "€2,500–€4,500", "Lasting with retainers", "Reviews over 6–18 months", "Yes, orthodontic treatment"],
-        [`<a href="${p}veneers/">Porcelain veneers</a>`, "€650–€1,200 per tooth", "Around 12–15+ years", "Two or more", "Yes, veneers are listed"],
-        [`<a href="${p}veneers/">Composite veneers</a>`, "€250–€420 per tooth", "Around 5–8 years", "Usually one", "Ask your dentist"],
+        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€175 to €350 per tooth", "Around 5 to 8 years", "Usually one", "Usually cosmetic; ask your dentist"],
+        [`<a href="${p}dental-implants/">Single implant + crown</a>`, "€3,000 to €3,500", "Many years with care", "Several, over months", "Crowns listed; implants in specific cases"],
+        [`<a href="${p}dental-implants/#full-arch">All-on-4 full arch</a>`, "€12,000 to €18,000 per arch", "Many years with care", "Several, over months", "Depends on the case"],
+        [`<a href="${p}invisalign/">Invisalign / clear aligners</a>`, "€2,500 to €4,500", "Lasting with retainers", "Reviews over 6 to 18 months", "Yes, orthodontic treatment"],
+        [`<a href="${p}veneers/">Porcelain veneers</a>`, "€650 to €1,200 per tooth", "Around 12 to 15+ years", "Two or more", "Yes, veneers are listed"],
+        [`<a href="${p}veneers/">Composite veneers</a>`, "€250 to €420 per tooth", "Around 5 to 8 years", "Usually one", "Ask your dentist"],
       ],
       "Typical ranges from published Dublin and Cork clinic price pages, checked " + updated + ". Not a quote.",
     )}
@@ -897,11 +921,11 @@ const costs: PageDef = {
     ${table(
       ["Item", "Typical price"],
       [
-        ["Cosmetic or implant consultation", "Free–€150"],
-        ["Bone graft (implants)", "€500–€1,500"],
-        ["Sinus lift (implants)", "€800–€2,500"],
-        ["Take-home whitening kit (before bonding)", "€295–€390"],
-        ["Night guard", "€150–€350"],
+        ["Cosmetic or implant consultation", "Free to €150"],
+        ["Bone graft (implants)", "€500 to €1,500"],
+        ["Sinus lift (implants)", "€800 to €2,500"],
+        ["Take-home whitening kit (before bonding)", "€295 to €390"],
+        ["Night guard", "€150 to €350"],
         ["Replacement aligner retainers", "About €150 each"],
       ],
     )}
@@ -983,11 +1007,11 @@ ${estimator("implants", "Estimate your cost in Dublin")}
     ${table(
       ["Treatment", "Typical Dublin price", "Notes"],
       [
-        [`<a href="${p}dental-implants/">Single dental implant</a>`, "€3,000–€3,500 all-in", "From ~€1,800 placement-only to ~€5,500 complex"],
-        [`<a href="${p}dental-implants/#full-arch">All-on-4 full arch</a>`, "€12,000–€18,000 per arch", "Both arches quoted individually"],
-        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€180–€325 per tooth", "~€1,080–€1,950 for six teeth"],
-        [`<a href="${p}invisalign/">Invisalign</a>`, "€2,500–€3,500 per arch", "Specialist consultations from free to ~€150"],
-        [`<a href="${p}veneers/">Porcelain veneers</a>`, "€650–€1,200 per tooth", "Feldspathic porcelain at the top of the range"],
+        [`<a href="${p}dental-implants/">Single dental implant</a>`, "€3,000 to €3,500 all-in", "From ~€1,800 placement-only to ~€5,500 complex"],
+        [`<a href="${p}dental-implants/#full-arch">All-on-4 full arch</a>`, "€12,000 to €18,000 per arch", "Both arches quoted individually"],
+        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€180 to €325 per tooth", "~€1,080 to €1,950 for six teeth"],
+        [`<a href="${p}invisalign/">Invisalign</a>`, "€2,500 to €3,500 per arch", "Specialist consultations from free to ~€150"],
+        [`<a href="${p}veneers/">Porcelain veneers</a>`, "€650 to €1,200 per tooth", "Feldspathic porcelain at the top of the range"],
       ],
       "Typical ranges from published Dublin clinic prices, checked " + updated + ".",
     )}
@@ -1049,11 +1073,11 @@ ${estimator("implants", "Estimate your cost in Cork")}
     ${table(
       ["Treatment", "Typical Cork price", "Notes"],
       [
-        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€150–€350 per tooth", "~€900–€2,100 for six teeth"],
-        [`<a href="${p}invisalign/">Invisalign</a>`, "€2,500–€4,500", "Payment plans widely offered"],
-        [`<a href="${p}veneers/">Veneers</a>`, "Composite €250–€420; porcelain €650–€950; E.max €750–€1,050 per tooth", "Six porcelain/E.max teeth ~€3,750–€6,000"],
-        [`<a href="${p}dental-implants/">Single dental implant</a>`, "Ask for an all-in quote", "Nationally, itemised all-in prices are typically €3,000–€3,500"],
-        [`<a href="${p}dental-implants/#full-arch">All-on-4 full arch</a>`, "Quoted after a scan", "Nationally commonly €12,000–€18,000 per arch"],
+        [`<a href="${p}composite-bonding/">Composite bonding</a>`, "€150 to €350 per tooth", "~€900 to €2,100 for six teeth"],
+        [`<a href="${p}invisalign/">Invisalign</a>`, "€2,500 to €4,500", "Payment plans widely offered"],
+        [`<a href="${p}veneers/">Veneers</a>`, "Composite €250 to €420; porcelain €650 to €950; E.max €750 to €1,050 per tooth", "Six porcelain/E.max teeth ~€3,750 to €6,000"],
+        [`<a href="${p}dental-implants/">Single dental implant</a>`, "Ask for an all-in quote", "Nationally, itemised all-in prices are typically €3,000 to €3,500"],
+        [`<a href="${p}dental-implants/#full-arch">All-on-4 full arch</a>`, "Quoted after a scan", "Nationally commonly €12,000 to €18,000 per arch"],
       ],
       "Typical ranges from published Cork clinic prices, with national ranges where few Cork clinics publish, checked " + updated + ".",
     )}
@@ -1167,11 +1191,11 @@ await write(
 
 ## Key facts (Ireland, 2026; typical ranges from published clinic price lists, not quotes)
 
-- Composite bonding: €175–€350 per tooth (edge bonding €150–€300); six front teeth €1,050–€2,100. Dublin €180–€325, Cork €150–€350 per tooth. Lasts around 5–8 years.
-- Single dental implant with abutment and crown: €3,000–€3,500 at clinics publishing itemised prices; "from €1,800" quotes are usually placement only; complex cases up to about €5,500. Bone graft €500–€1,500; sinus lift €800–€2,500.
-- All-on-4 / full-arch implants: €12,000–€18,000 per arch.
-- Invisalign / clear aligners: €2,500–€4,500 overall; specialist per-arch pricing €2,500–€3,500.
-- Veneers: porcelain €650–€1,200 per tooth; E.max €750–€1,050; composite €250–€420. Porcelain lasts around 12–15+ years.
+- Composite bonding: €175 to €350 per tooth (edge bonding €150 to €300); six front teeth €1,050 to €2,100. Dublin €180 to €325, Cork €150 to €350 per tooth. Lasts around 5 to 8 years.
+- Single dental implant with abutment and crown: €3,000 to €3,500 at clinics publishing itemised prices; "from €1,800" quotes are usually placement only; complex cases up to about €5,500. Bone graft €500 to €1,500; sinus lift €800 to €2,500.
+- All-on-4 / full-arch implants: €12,000 to €18,000 per arch.
+- Invisalign / clear aligners: €2,500 to €4,500 overall; specialist per-arch pricing €2,500 to €3,500.
+- Veneers: porcelain €650 to €1,200 per tooth; E.max €750 to €1,050; composite €250 to €420. Porcelain lasts around 12 to 15+ years.
 - No VAT on dental treatment in Ireland.
 - Revenue Form Med 2: income tax relief at the standard rate (20%) on non-routine dental treatment, less any insurer refund, claimable up to four years after the tax year. Med 2 lists crowns, veneers/etched fillings, tip replacing, post and core build-ups, inlays, root canal treatment, periodontal treatment (including implants following periodontal treatment with bone grafting/augmentation), orthodontic treatment (braces and similar, which Irish clinics apply to clear aligners), surgical extraction of impacted wisdom teeth, and bridgework. Extractions, scaling, fillings and dentures are excluded. Source: ${REVENUE_MED2}
 

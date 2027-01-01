@@ -137,11 +137,11 @@ const COUNTIES = [
 
 const STEP2_TIMELINES = [
   { id: "now", label: "Within 2 weeks" },
-  { id: "soon", label: "1–3 months" },
+  { id: "soon", label: "1 to 3 months" },
   { id: "research", label: "Just planning" },
 ] as const;
 
-const STEP2_CONSENT = "Yes — pass my details to one vetted Irish dental clinic in my area";
+const STEP2_CONSENT = "Yes, pass my details to one vetted Irish dental clinic in my area";
 
 function StepTwoQuote({
   email,
@@ -220,7 +220,7 @@ function StepTwoQuote({
         <p className="step2-kicker">Optional step 2</p>
         <h3>Thank you. We have your quote request.</h3>
         <p>
-          Your reference is <strong>{reference}</strong>. We will introduce you to one Dental Council–registered clinic
+          Your reference is <strong>{reference}</strong>. We will introduce you to one Dental Council registered clinic
           in your area. There is no obligation to book.
         </p>
       </div>
@@ -233,7 +233,7 @@ function StepTwoQuote({
       <h3>Want us to put you in touch with a reputable local clinic so you don&apos;t get overcharged?</h3>
       <p>
         Add your name, phone number, and county below and we&apos;ll introduce you to one Dental
-        Council–registered clinic in your area, so you can compare a clear written quote. Free, and no obligation.
+        Council registered clinic in your area, so you can compare a clear written quote. Free, and no obligation.
       </p>
       <p className="step2-kept">
         We will use the email you already entered{email ? <> (<strong>{email}</strong>)</> : null}

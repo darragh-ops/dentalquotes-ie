@@ -83,7 +83,7 @@ td strong { white-space: nowrap; }
 .faq summary { cursor: pointer; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; float: right; color: var(--muted); font-family: var(--sans); }
-.faq details[open] summary::after { content: "–"; }
+.faq details[open] summary::after { content: "-"; }
 .faq details p { margin: 0.6rem 0 0; color: var(--muted); max-width: 46em; }
 
 
@@ -483,3 +483,18 @@ td { font-size: 0.93rem; line-height: 1.5; }
 @media (max-width: 800px) {
   .trust-grid, .fit-grid, .choice-heads { grid-template-columns: 1fr; }
 }
+
+/* Clinic vetting standards strip */
+.vetting { background: #fffdf9; border: 1px solid #e0d8c8; border-top: 3px solid var(--navy); border-radius: 10px; padding: 1.3rem 1.4rem 1.1rem; margin: 0 0 1.2rem; }
+.vetting .eyebrow { margin: 0 0 0.3rem; }
+.vetting h3 { margin: 0 0 0.45rem; font-size: 1.35rem; line-height: 1.25; }
+.vetting-intro { margin: 0 0 1rem; max-width: 52rem; color: var(--muted); }
+.vetting-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+.vetting-badge { display: flex; gap: 0.7rem; align-items: flex-start; background: #faf7f0; border: 1px solid #e4dccb; border-radius: 8px; padding: 0.85rem 0.9rem; }
+.vetting-icon { flex: none; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; background: #e7edf3; color: var(--navy); border: 1px solid #c5d0dc; }
+.vetting-icon svg { width: 1.2rem; height: 1.2rem; }
+.vetting-badge strong { display: block; font-size: 0.98rem; line-height: 1.3; margin-bottom: 0.2rem; }
+.vetting-badge p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+.vetting-note { margin: 0.9rem 0 0; padding-top: 0.7rem; border-top: 1px solid #ece5d6; font-size: 0.84rem; color: var(--muted); }
+@media (max-width: 980px) { .vetting-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .vetting { padding: 1.1rem 1rem 0.95rem; } .vetting-grid { grid-template-columns: 1fr; } .vetting h3 { font-size: 1.22rem; } }

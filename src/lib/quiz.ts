@@ -11,16 +11,16 @@ export const TREATMENTS: Option[] = [
 
 export const SCOPES: Record<string, Option[]> = {
   bonding: [
-    { id: "1-2", label: "1–2 teeth", hint: "A chip, a worn corner or a small gap" },
-    { id: "4-6", label: "4–6 front teeth", hint: "Shape and evenness of the smile" },
+    { id: "1-2", label: "1 to 2 teeth", hint: "A chip, a worn corner or a small gap" },
+    { id: "4-6", label: "4 to 6 front teeth", hint: "Shape and evenness of the smile" },
     { id: "8+", label: "8 or more teeth", hint: "A wide smile makeover" },
     { id: "unsure", label: "Not sure how many" },
   ],
   implants: [
     { id: "1", label: "One missing tooth" },
-    { id: "2-3", label: "2–3 missing teeth" },
+    { id: "2-3", label: "2 to 3 missing teeth" },
     { id: "several", label: "Several teeth, possibly an implant bridge" },
-    { id: "unsure", label: "Not sure yet — I need an assessment" },
+    { id: "unsure", label: "Not sure yet, I need an assessment" },
   ],
   fullarch: [
     { id: "upper", label: "Upper arch" },
@@ -35,9 +35,9 @@ export const SCOPES: Record<string, Option[]> = {
     { id: "unsure", label: "Not sure" },
   ],
   veneers: [
-    { id: "1-2", label: "1–2 teeth" },
-    { id: "4-6", label: "4–6 teeth" },
-    { id: "8-10", label: "8–10 teeth (full smile)" },
+    { id: "1-2", label: "1 to 2 teeth" },
+    { id: "4-6", label: "4 to 6 teeth" },
+    { id: "8-10", label: "8 to 10 teeth (full smile)" },
     { id: "unsure", label: "Not sure how many" },
   ],
   unsure: [
@@ -68,7 +68,7 @@ export const BUDGETS: Option[] = [
 
 export const TIMELINES: Option[] = [
   { id: "now", label: "Ready to book a consultation now", hint: "Within 2 weeks" },
-  { id: "soon", label: "Within 1–3 months" },
+  { id: "soon", label: "Within 1 to 3 months" },
   { id: "research", label: "Just researching costs" },
 ];
 
@@ -81,7 +81,7 @@ export const CONTACT_METHODS: Option[] = [
 export const CONSENT_TEXT =
   "I agree to DentalQuotes.ie matching my enquiry with one vetted Irish dental clinic in my area.";
 
-export type Tier = "Tier A — Ready to Book" | "Tier B — Planning" | "Tier C — Researching";
+export type Tier = "Tier A: Ready to Book" | "Tier B: Planning" | "Tier C: Researching";
 
 export function labelFor(options: Option[], id: string): string {
   return options.find((option) => option.id === id)?.label ?? id;
@@ -102,9 +102,9 @@ export function scoreLead(input: { treatment: string; scope: string; budget: str
   if (["4-6", "8+", "8-10", "2-3", "several", "both", "dentures", "moderate"].includes(input.scope)) score += 1;
 
   let tier: Tier;
-  if (input.timeline === "now" && input.budget !== "compare") tier = "Tier A — Ready to Book";
-  else if (input.timeline === "now" || input.timeline === "soon") tier = "Tier B — Planning";
-  else tier = "Tier C — Researching";
+  if (input.timeline === "now" && input.budget !== "compare") tier = "Tier A: Ready to Book";
+  else if (input.timeline === "now" || input.timeline === "soon") tier = "Tier B: Planning";
+  else tier = "Tier C: Researching";
   return { score, tier };
 }
 
