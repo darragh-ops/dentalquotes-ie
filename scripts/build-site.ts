@@ -360,9 +360,10 @@ const home: PageDef = {
       <h1>What private dental treatment actually costs in Ireland</h1>
       <p class="lede">Clear 2026 price ranges from Irish clinics that publish their prices, for composite bonding, dental implants, Invisalign and veneers. We set out what a quote usually includes and the extras that often are not (scans, retainers, crowns, bone grafts), how Revenue's Form Med 2 20% tax relief actually works, and plain-English guides to comparing clinics.</p>
       <nav class="jump" aria-label="On this page">
-        <a href="#price-table">Jump to 2026 price table</a>
         <a href="#estimate">Estimate your cost</a>
-        <a href="#med2">Med 2 tax relief rules</a>
+        <a href="#request-quote">Get a local clinic quote</a>
+        <a href="#buyers-guide">Free 5-mistakes PDF</a>
+        <a href="#price-table">Jump to 2026 price table</a>
       </nav>
       <p class="hero-note">Written for patients. No sign-up needed to read anything on this site.</p>
     </div>
@@ -372,6 +373,42 @@ const home: PageDef = {
     </figure>
   </div>
 </section>
+${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teeth. You get the typical Irish price range, what Med 2 relief could take off where it applies, and an illustrative monthly figure. Nothing you enter here is sent anywhere.")}
+<section class="section convert" id="next-step">
+  <div class="wrap">
+    <div class="section-head convert-head">
+      <p class="eyebrow">Next step</p>
+      <h2>Two clear ways to get a fair local price</h2>
+      <p class="lede">People overpay when a treatment plan is vague: the headline figure leaves out the scan, the crown, or the retainer, and the extras appear later. An itemised written quote from one reputable local clinic is the simplest way to see the real total before you commit.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <h3>Why a local introduction helps</h3>
+        <p>We put you in touch with one Dental Council–registered clinic in your area, so you can compare an upfront, itemised written quote, including Form Med 2 tax relief where it applies, before sitting in the chair.</p>
+      </div>
+      <div class="trust-card trust-card--note">
+        <h3>Why timing matters</h3>
+        <p>Reputable Irish private clinics often have 3–6 week waitlists for implant, bonding, or orthodontic consultations. Getting an itemised written plan early lets you compare fair local pricing and confirm Form Med 2 (20% tax relief) eligibility before committing.</p>
+      </div>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-card fit-yes">
+        <h3>Who this is for</h3>
+        <p>Patients in Ireland planning dental implants, composite bonding, veneers, Invisalign, or crowns who want a clear, itemised written quote from one reputable local clinic.</p>
+      </div>
+      <div class="fit-card fit-no">
+        <h3>Who this is not for</h3>
+        <p>Same-day dental emergencies or toothaches — phone your nearest local dentist directly — or bargain overseas dental-tourism packages.</p>
+      </div>
+    </div>
+    <div class="choice-heads">
+      <p><strong>If you want a written quote:</strong> get matched with one reputable local clinic, with clear pricing so you don&rsquo;t overpay.</p>
+      <p><strong>If you are still researching:</strong> get the free 5-mistakes PDF unlocked instantly with just your email. No phone number is needed for the guide.</p>
+    </div>
+  </div>
+</section>
+${quiz(p)}
+${guideCard(p, "/")}
 <section class="section" id="price-table">
   <div class="wrap">
     <p class="eyebrow">2026 price table</p>
@@ -390,7 +427,6 @@ const home: PageDef = {
     )}
   </div>
 </section>
-${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teeth. You get the typical Irish price range, what Med 2 relief could take off where it applies, and an illustrative monthly figure. Nothing you enter here is sent anywhere.")}
 <section class="section" id="guides">
   <div class="wrap">
     <p class="eyebrow">Plain-English treatment guides</p>
@@ -432,7 +468,6 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
     <figure class="figure figure--native figure--consult"><picture><source srcset="${p}images/consultation-check.webp" type="image/webp"><img src="${p}images/consultation-check.jpg" alt="A dentist examining a smiling patient in the dental chair during a consultation" width="547" height="365" loading="lazy"></picture><figcaption>A consultation is the right time to ask what the written quote includes.</figcaption></figure>
   </div>
 </section>
-${guideCard(p, "/")}
 <section class="section section-alt">
   <div class="wrap narrow prose">
     <p class="eyebrow">About this guide</p>
@@ -442,7 +477,17 @@ ${guideCard(p, "/")}
   </div>
 </section>
 ${faqSection(homeFaqs)}
-${quiz(p)}
+<section class="section final-cta" id="final-cta">
+  <div class="wrap final-cta-inner">
+    <p class="eyebrow">Before you go</p>
+    <h2>Get a clear written quote, or the free checklist</h2>
+    <p>If you want one reputable local clinic, start the short questionnaire. If you are still comparing, the 5-mistakes PDF is free and unlocks with your email.</p>
+    <p class="final-cta-links">
+      <a class="button" href="#request-quote">Get matched with one local clinic</a>
+      <a class="button secondary" href="#buyers-guide">Get the free 5-mistakes PDF</a>
+    </p>
+  </div>
+</section>
 ${sources()}
 `,
 };
