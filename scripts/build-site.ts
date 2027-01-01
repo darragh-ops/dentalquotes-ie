@@ -181,7 +181,7 @@ function quiz(p: string, opts: { treatment?: string; location?: string; where?: 
     <div class="quote-intro">
       <p class="eyebrow">Local clinic introduction</p>
       <h2>Want a fair price for your dental treatment without getting overcharged?</h2>
-      <p class="quote-lead">We work with a network of vetted, Dental Council registered Irish clinics with clear, upfront pricing. Fill in your details below and we will put you in touch with one reputable clinic in your county for an itemised written quote.</p>
+      <p class="quote-lead">We help you get the best local price without sacrificing quality. We work with a network of vetted, Dental Council registered Irish clinics with clear, upfront pricing. Fill in your details below and we will put you in touch with one reputable clinic in your county for an itemised written quote.</p>
       <ul class="value-list">
         <li><strong>Reputable, Dental Council registered clinics.</strong> Vetted Irish practices only.</li>
         <li><strong>Upfront, itemised written quotes.</strong> Know the real total cost, including Form Med 2 tax relief where eligible, before sitting in the chair, with no surprise add-ons.</li>
@@ -415,7 +415,7 @@ const home: PageDef = {
     <div class="hero-copy">
       <p class="eyebrow">Independent Irish dental price guide · Updated ${updated}</p>
       <h1>What private dental treatment actually costs in Ireland, and how to get a fair price</h1>
-      <p class="lede">Clear 2027 price ranges from Irish clinics that publish their prices, for composite bonding, dental implants, Invisalign and veneers. We set out what a quote usually includes and the extras that often are not (scans, retainers, crowns, bone grafts), how Revenue's Form Med 2 20% tax relief actually works, and plain-English guides to comparing clinics.</p>
+      <p class="lede">Clear 2027 price ranges from Irish clinics that publish their prices, for composite bonding, dental implants, Invisalign and veneers. We set out what a quote usually includes and the extras that often are not (scans, retainers, crowns, bone grafts), how Revenue's Form Med 2 20% tax relief actually works, and plain-English guides to comparing clinics. If you would like a written quote, we help you get the best local price without sacrificing clinical quality: the same Dental Council registered standards, without overpaying by hundreds or thousands of euro for postcode overheads or surprise add-ons.</p>
       <nav class="jump" aria-label="On this page">
         <a href="#estimate">Estimate your cost</a>
         <a href="#request-quote">Get a local clinic quote</a>
@@ -485,6 +485,31 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
     ${whatHappensNext()}
     ${officialSources()}
     ${coveragePanel(p)}
+    <div class="compare" id="why-not-one-clinic">
+      <p class="eyebrow">The DentalQuotes.ie advantage</p>
+      <h2>Why not just ring one clinic directly? How we get you a better local price without sacrificing quality</h2>
+      <p class="compare-intro">For the exact same implant, crown, or composite bonding in Ireland, two Dental Council registered clinics in the same county routinely quote €800 to €2,500 apart. Here is how using DentalQuotes.ie puts you in a stronger position.</p>
+      <div class="compare-grid">
+        <div class="compare-col compare-col--direct">
+          <h3>Going straight to one clinic</h3>
+          <ul>
+            <li>You only see one clinic's price list, with no benchmark to tell if it is €1,500 above fair local rates.</li>
+            <li>You often pay €60 to €120 per consultation at multiple practices just to get written treatment plans.</li>
+            <li>Extras like 3D scans, abutments, temporary crowns, or retainers are often quoted only after you sit in the chair.</li>
+            <li>You have to ask clinic by clinic about payment plans and Revenue Form Med 2 (20% tax relief) eligibility.</li>
+          </ul>
+        </div>
+        <div class="compare-col compare-col--us">
+          <h3>Using DentalQuotes.ie <span class="compare-free">(free)</span></h3>
+          <ul>
+            <li><strong>Best local price, same Irish clinical standards:</strong> We only introduce vetted, Dental Council registered Irish clinics, never cut-price shortcuts or overseas brokers.</li>
+            <li><strong>Benchmarked upfront:</strong> Clinics know you are comparing against transparent 2027 Irish market prices, so they put their clearest, most competitive itemised plan forward from day one.</li>
+            <li><strong>No wasted consultation fees:</strong> We flag local practices offering complimentary or low-cost initial consultations, 0% payment plans, and signed Form Med 2 receipts before you book.</li>
+            <li><strong>One matched local clinic, zero spam:</strong> Your details go to one reputable clinic in your county, never a call centre.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
     <div class="choice-heads">
       <p><strong>If you want a written quote:</strong> get matched with one reputable local clinic, with clear pricing so you don&rsquo;t overpay.</p>
       <p><strong>If you are still researching:</strong> get the free 5-mistakes PDF unlocked instantly with just your email. No phone number is needed for the guide.</p>
