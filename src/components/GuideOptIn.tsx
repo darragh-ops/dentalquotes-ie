@@ -1,6 +1,15 @@
 import { useId, useState, type FormEvent } from "react";
 import { LEAD_WEBHOOK_URL } from "../config";
-import { TREATMENTS, validEmail } from "../lib/quiz";
+import {
+  TIMELINES,
+  TREATMENTS,
+  labelFor,
+  makeReference,
+  normaliseMobile,
+  scoreLead,
+  validEmail,
+  validMobile,
+} from "../lib/quiz";
 
 export const GUIDE_PDF = "guides/irish-dental-buyers-guide-2026.pdf";
 
@@ -73,6 +82,7 @@ export function GuideOptIn({ base, sourcePage, defaultTreatment }: Props) {
           </a>
         </p>
         <p className="guide-small">5 pages, including the printable 3-clinic quote comparison worksheet on the last page.</p>
+        <StepTwoQuote email={email.trim()} treatment={treatment} sourcePage={sourcePage} privacyHref={base + "privacy/"} />
       </div>
     );
   }
@@ -115,6 +125,178 @@ export function GuideOptIn({ base, sourcePage, defaultTreatment }: Props) {
       <button type="submit" className="guide-submit" disabled={status === "sending"}>
         {status === "sending" ? "Preparing…" : "Send me the PDF guide"}
       </button>
+    </form>
+  );
+}
+
+const COUNTIES = [
+  "Carlow", "Cavan", "Clare", "Cork", "Donegal", "Dublin", "Galway", "Kerry", "Kildare",
+  "Kilkenny", "Laois", "Leitrim", "Limerick", "Longford", "Louth", "Mayo", "Meath",
+  "Monaghan", "Offaly", "Roscommon", "Sligo", "Tipperary", "Waterford", "Westmeath", "Wexford", "Wicklow",
+];
+
+const STEP2_TIMELINES = [
+  { id: "now", label: "Within 2 weeks" },
+  { id: "soon", label: "1–3 months" },
+  { id: "research", label: "Just planning" },
+] as const;
+
+const STEP2_CONSENT = "Yes — pass my details to one vetted Irish dental clinic in my area";
+
+function StepTwoQuote({
+  email,
+  treatment,
+  sourcePage,
+  privacyHref,
+}: {
+  email: string;
+  treatment: string;
+  sourcePage: string;
+  privacyHref: string;
+}) {
+  const id = useId();
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [county, setCounty] = useState("");
+  const [timeline, setTimeline] = useState("");
+  const [askOffers, setAskOffers] = useState(true);
+  const [consent, setConsent] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [reference, setReference] = useState("");
+  const treatmentLabel = TREATMENTS.find((option) => option.id === treatment)?.label ?? "";
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    const next: Record<string, string> = {};
+    if (fullName.trim().length < 2) next.fullName = "Please enter your full name.";
+    if (!validMobile(phone)) next.phone = "Please enter an Irish mobile number, e.g. 087 123 4567.";
+    if (!county) next.county = "Please choose your county or city.";
+    if (!timeline) next.timeline = "Please choose a timeline.";
+    if (!consent) next.consent = "Please tick the box if you want your details passed to one clinic.";
+    setErrors(next);
+    if (Object.keys(next).length) return;
+
+    const ref = makeReference();
+    const { score, tier } = scoreLead({ treatment, scope: "", budget: "", timeline });
+    const timelineLabel = STEP2_TIMELINES.find((option) => option.id === timeline)?.label ?? labelFor(TIMELINES, timeline);
+    const payload = {
+      leadType: "quote_request",
+      reference: ref,
+      submittedAt: new Date().toISOString(),
+      tier,
+      score,
+      treatmentId: treatment,
+      treatment: treatmentLabel,
+      scope: "",
+      location: county,
+      area: "",
+      budget: "",
+      timeline: timelineLabel,
+      fullName: fullName.trim(),
+      phone: normaliseMobile(phone),
+      email,
+      contactMethod: "",
+      consent: true,
+      consentText: STEP2_CONSENT,
+      askAboutOffers: askOffers,
+      page: sourcePage || window.location.pathname,
+      source: "dentalquotes.ie (post-guide)",
+    };
+
+    setStatus("sending");
+    try {
+      await postLead(payload, "dq-enquiries");
+      setReference(ref);
+      setStatus("done");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "done") {
+    return (
+      <div className="step2" aria-live="polite">
+        <p className="step2-kicker">Optional step 2</p>
+        <h3>Thank you. We have your quote request.</h3>
+        <p>
+          Your reference is <strong>{reference}</strong>. We will introduce you to one Dental Council–registered clinic
+          in your area. There is no obligation to book.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form className="step2" onSubmit={submit} noValidate>
+      <p className="step2-kicker">Optional step 2</p>
+      <h3>Ready to compare a written quote from a local clinic?</h3>
+      <p>
+        Optional: add your name, phone number, and county below and we&apos;ll introduce you to one Dental
+        Council–registered clinic in your area (free, no obligation).
+      </p>
+      <p className="step2-kept">
+        We will use the email you already entered{email ? <> (<strong>{email}</strong>)</> : null}
+        {treatmentLabel ? <> and the treatment <strong>{treatmentLabel}</strong></> : null}.
+      </p>
+      <label className="dq-field" htmlFor={id + "-name"}>
+        <span>Full name</span>
+        <input id={id + "-name"} value={fullName} onChange={(event) => setFullName(event.target.value)} autoComplete="name" />
+        {errors.fullName ? <em>{errors.fullName}</em> : null}
+      </label>
+      <div className="step2-row">
+        <label className="dq-field" htmlFor={id + "-phone"}>
+          <span>Irish mobile</span>
+          <input
+            id={id + "-phone"}
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="087 123 4567"
+          />
+          {errors.phone ? <em>{errors.phone}</em> : null}
+        </label>
+        <label className="dq-field" htmlFor={id + "-county"}>
+          <span>County or city</span>
+          <select id={id + "-county"} value={county} onChange={(event) => setCounty(event.target.value)}>
+            <option value="">Choose one</option>
+            {COUNTIES.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+          {errors.county ? <em>{errors.county}</em> : null}
+        </label>
+      </div>
+      <label className="dq-field" htmlFor={id + "-timeline"}>
+        <span>Timeline</span>
+        <select id={id + "-timeline"} value={timeline} onChange={(event) => setTimeline(event.target.value)}>
+          <option value="">Choose one</option>
+          {STEP2_TIMELINES.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+        {errors.timeline ? <em>{errors.timeline}</em> : null}
+      </label>
+      <label className="dq-consent dq-offers">
+        <input type="checkbox" checked={askOffers} onChange={(event) => setAskOffers(event.target.checked)} />
+        <span>Ask clinic about new-patient consultation offers or payment plans</span>
+      </label>
+      <label className="dq-consent">
+        <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+        <span>
+          {STEP2_CONSENT}. <a href={privacyHref}>Privacy</a>
+        </span>
+      </label>
+      {errors.consent ? <em className="dq-error">{errors.consent}</em> : null}
+      <button type="submit" className="guide-submit" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : "Ask for one local quote"}
+      </button>
+      {status === "error" ? <p className="dq-error">Something went wrong sending your enquiry. Please try again in a moment.</p> : null}
     </form>
   );
 }

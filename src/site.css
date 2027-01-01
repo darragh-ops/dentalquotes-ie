@@ -358,3 +358,43 @@ td { font-size: 0.93rem; line-height: 1.5; }
 .guide-teasers li { position: relative; padding-left: 1.4rem; color: var(--ink); font-size: 0.97rem; }
 .guide-teasers li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--forest); }
 .guide-cover-sub { font-family: var(--serif); font-style: italic; font-size: 0.82rem; color: var(--muted); }
+
+/* Estimator bridge and optional post-PDF step 2 */
+.dq-est-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; margin-top: 1rem; }
+.dq-est-links .dq-est-link { margin-top: 0; }
+.dq-est-bridge {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #b9c3d1;
+  padding: 0 0 0.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+}
+.dq-est-bridge:hover { border-color: var(--navy); }
+#request-quote { scroll-margin-top: 1.2rem; }
+.step2 {
+  margin-top: 1.15rem;
+  padding: 1rem 1.1rem 1.15rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.step2 h3 { margin: 0 0 0.45rem; font-size: 1.15rem; }
+.step2 p { margin: 0 0 0.7rem; }
+.step2-kicker {
+  margin: 0 0 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.step2-kept { font-size: 0.9rem; color: var(--muted); }
+.step2-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.step2 .guide-submit { margin-top: 0.9rem; }
+@media (max-width: 700px) {
+  .step2-row { grid-template-columns: 1fr; }
+}

@@ -65,6 +65,8 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref, guideHref
         setTreatment(detail.treatment as string);
         setScope("");
         setStep(1);
+        setStatus("idle");
+        setErrors({});
       }
     }
     window.addEventListener("dq:preset", onPreset);

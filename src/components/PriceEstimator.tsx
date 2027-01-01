@@ -30,6 +30,16 @@ const TREATMENTS: Treatment[] = [
   { id: "cveneers", quiz: "veneers", label: "Composite veneers", unitLabel: (n) => plural(n, "tooth", "teeth"), low: 250, high: 420, counts: [1, 2, 4, 6, 8, 10], defaultCount: 6, med2: "depends", med2Text: "Veneers are listed on Form Med 2, but whether composite work is certified as a veneer is your dentist's call. Ask before you count on it.", note: "Per tooth €250–€420, usually in one visit.", guide: "/veneers/", guideName: "veneers" },
 ];
 
+function quotePhrase(id: string): string {
+  if (id === "bonding") return "composite bonding";
+  if (id === "implants") return "dental implants";
+  if (id === "fullarch") return "All-on-4";
+  if (id === "aligners") return "Invisalign";
+  if (id === "veneers") return "porcelain veneers";
+  if (id === "cveneers") return "composite veneers";
+  return "this treatment";
+}
+
 const BADGE: Record<Kind, string> = { yes: "On Form Med 2", depends: "Med 2: depends on the case", cosmetic: "Usually cosmetic" };
 
 export function PriceEstimator({ defaultTreatment }: { defaultTreatment?: string }) {
@@ -47,6 +57,14 @@ export function PriceEstimator({ defaultTreatment }: { defaultTreatment?: string
     const nt = TREATMENTS.find((x) => x.id === next) ?? TREATMENTS[0];
     setId(nt.id);
     setCount(nt.defaultCount);
+  }
+
+  function bridgeToQuote() {
+    const treatment = t.quiz;
+    window.dispatchEvent(new CustomEvent("dq:preset", { detail: { treatment } }));
+    const target = document.getElementById("request-quote");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) history.replaceState(null, "", "#request-quote");
   }
 
   return (
@@ -101,11 +119,16 @@ export function PriceEstimator({ defaultTreatment }: { defaultTreatment?: string
           </div>
         </dl>
         <p className="dq-est-med2">{t.med2Text}</p>
-        {onGuide ? null : (
-          <a className="dq-est-link" href={t.guide}>
-            Read the full {t.guideName} guide →
-          </a>
-        )}
+        <div className="dq-est-links">
+          {onGuide ? null : (
+            <a className="dq-est-link" href={t.guide}>
+              Read the full {t.guideName} guide →
+            </a>
+          )}
+          <button type="button" className="dq-est-link dq-est-bridge" onClick={bridgeToQuote}>
+            Want a written quote from one local clinic for {quotePhrase(t.id)}? →
+          </button>
+        </div>
         <p className="dq-est-fine">
           An estimate from typical published prices, not a quote. The monthly figure is the range divided by the months,
           before any deposit or interest; clinic payment plans vary. Relief assumes no insurer refund and is not tax advice.
