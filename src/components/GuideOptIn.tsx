@@ -229,11 +229,11 @@ function StepTwoQuote({
 
   return (
     <form className="step2" onSubmit={submit} noValidate>
-      <p className="step2-kicker">Optional step 2</p>
-      <h3>Ready to compare a written quote from a local clinic?</h3>
+      <p className="step2-kicker">A local introduction, if you want one</p>
+      <h3>Want us to put you in touch with a reputable local clinic so you don&apos;t get overcharged?</h3>
       <p>
-        Optional: add your name, phone number, and county below and we&apos;ll introduce you to one Dental
-        Council–registered clinic in your area (free, no obligation).
+        Add your name, phone number, and county below and we&apos;ll introduce you to one Dental
+        Council–registered clinic in your area, so you can compare a clear written quote. Free, and no obligation.
       </p>
       <p className="step2-kept">
         We will use the email you already entered{email ? <> (<strong>{email}</strong>)</> : null}
