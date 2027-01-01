@@ -385,21 +385,21 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
       <p class="eyebrow">Who we work with</p>
       <h3>Who we put you in touch with: our clinic vetting standards</h3>
       <p class="vetting-intro">When you request a quote, we only reach out to independent Irish private practices that meet clear registration and pricing standards.</p>
-      <ul class="vetting-grid">
+      <ul class="vetting-grid" style="list-style:none;padding-left:0">
         <li class="vetting-badge">
-          <span class="vetting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+          <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
           <div><strong>Dental Council of Ireland Register</strong><p>Every clinic we introduce is checked against the official Dental Council register.</p></div>
         </li>
         <li class="vetting-badge">
-          <span class="vetting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg></span>
+          <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg></span>
           <div><strong>Revenue Form Med 2 Receipts</strong><p>Practices that issue signed Form Med 2 receipts so you can claim 20% tax relief on qualifying treatments.</p></div>
         </li>
         <li class="vetting-badge">
-          <span class="vetting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V6l8-3 8 3v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg></span>
+          <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V6l8-3 8 3v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg></span>
           <div><strong>Established Irish Private Clinics</strong><p>Vetted local practices across Ireland, never overseas brokers or call centres.</p></div>
         </li>
         <li class="vetting-badge">
-          <span class="vetting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10l1.2 1.2 2-2.2M13.5 10.2H16M8.5 15l1.2 1.2 2-2.2M13.5 15.2H16"/></svg></span>
+          <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10l1.2 1.2 2-2.2M13.5 10.2H16M8.5 15l1.2 1.2 2-2.2M13.5 15.2H16"/></svg></span>
           <div><strong>Itemised Written Quotes Upfront</strong><p>Clear breakdown of consultation, lab, and treatment fees before you commit to any work.</p></div>
         </li>
       </ul>
