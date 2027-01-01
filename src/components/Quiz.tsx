@@ -163,7 +163,7 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref, guideHref
         <div className="dq-guide-unlock">
           <p className="dq-kicker">Your free guide</p>
           <p>
-            <strong>Download: 5 Costly Mistakes When Choosing a Dental Clinic (2026 PDF).</strong> Headline
+            <strong>Download: 5 Costly Mistakes When Choosing a Dental Clinic (2027 PDF).</strong> Headline
             implant quotes that leave out the crown and scan, 20% Med 2 tax relief, paying a deposit before an itemised
             written plan, and a printable sheet for comparing three quotes.</p>
           <a className="guide-download" href={guideHref} download>
@@ -277,7 +277,7 @@ export function Quiz({ defaultTreatment, defaultLocation, privacyHref, guideHref
           </label>
           {errors.consent ? <em className="dq-error">{errors.consent}</em> : null}
           <button type="submit" className="dq-next" disabled={status === "sending"}>
-            {status === "sending" ? "Sending…" : "Match me with a clinic"}
+            {status === "sending" ? "Sending…" : "Request a fair local quote"}
           </button>
           {status === "error" ? (
             <p className="dq-error">Something went wrong sending your enquiry. Please try again in a moment.</p>

@@ -78,7 +78,7 @@ export function GuideOptIn({ base, sourcePage, defaultTreatment }: Props) {
         <p className="dq-kicker">Your guide is ready</p>
         <p>
           <a className="guide-download" href={href} download>
-            Download: 5 Costly Mistakes When Choosing a Dental Clinic (2026 PDF)
+            Download: 5 Costly Mistakes When Choosing a Dental Clinic (2027 PDF)
           </a>
         </p>
         <p className="guide-small">5 pages, including the printable 3-clinic quote comparison worksheet on the last page.</p>
