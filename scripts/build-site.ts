@@ -159,6 +159,7 @@ ${page.body(p)}
           </ul>
         </div>
       </div>
+      <p class="footer-small photo-credits">Photographs: dental treatment room by USDA (Wikimedia Commons, public domain); dentist explaining an X-ray by <a href="https://www.flickr.com/photos/dental-photos/50723306198/" rel="noopener">Authority Dental</a> (Flickr, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>). Cropped.</p>
       <p class="footer-small">General information only, not dental, medical or tax advice. Prices are typical ranges from published Irish clinic price lists (${updated}); your clinic gives you its own written quote after an examination. We do not arrange treatment abroad. © 2026 DentalQuotes.ie</p>
     </div>
   </footer>
@@ -361,7 +362,7 @@ const home: PageDef = {
       <p class="hero-note">Written for patients. No sign-up needed to read anything on this site.</p>
     </div>
     <figure class="hero-figure">
-      <img src="${p}images/consultation-room.jpg" alt="A calm, sunlit dental consultation room" width="1280" height="720" fetchpriority="high">
+      <img src="${p}images/consultation-room.jpg" alt="A bright, modern dental treatment room with a blue dental chair" width="1600" height="900" fetchpriority="high">
       <figcaption>Prices are compiled from Irish clinics' own published price lists and checked in ${updated}. Your clinic's written quote after an examination is what counts.</figcaption>
     </figure>
   </div>
@@ -510,7 +511,7 @@ ${estimator("bonding", "Estimate your composite bonding cost")}
         <li><strong>Repairs and polishing</strong> over the years</li>
       </ul>
     </div>
-    <figure class="figure"><img src="${p}images/treatment-plan.jpg" alt="A dentist holding a shade guide and a clear aligner over a printed treatment plan" width="1152" height="864" loading="lazy"></figure>
+    <figure class="figure"><img src="${p}images/treatment-plan.jpg" alt="A dentist explaining a dental X-ray to a patient seated in the chair" width="1024" height="684" loading="lazy"></figure>
   </div>
 </section>
 <section class="section">
@@ -818,7 +819,7 @@ const costs: PageDef = {
       <p class="lede">Composite bonding, dental implants, All-on-4, Invisalign and veneers side by side: typical prices, what is included, what drives the cost up, and how much Med 2 tax relief takes off.</p>
       <nav class="jump" aria-label="On this page"><a href="#med2">Med 2 tax relief</a><a href="#calculator">Med 2 calculator</a><a href="#faq">Common questions</a></nav>
     </div>
-    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/treatment-plan.jpg" alt="A dentist holding a shade guide and a clear aligner over a printed treatment plan" width="1152" height="864" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
+    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/treatment-plan.jpg" alt="A dentist explaining a dental X-ray to a patient seated in the chair" width="1024" height="684" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
       <ul class="facts">
         <li>No VAT on dental treatment</li>
         <li>20% Med 2 relief on qualifying non-routine treatment</li>
@@ -916,7 +917,7 @@ const dublin: PageDef = {
       <p class="lede">Find out what implants, composite bonding, Invisalign and veneers typically cost in Dublin, what a quote usually includes, and how Med 2 tax relief applies. Figures are typical ranges from Dublin clinics that publish their prices.</p>
       <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
     </div>
-    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/consultation-room.jpg" alt="A calm, sunlit dental consultation room" width="1280" height="720" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
+    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/consultation-room.jpg" alt="A bright, modern dental treatment room with a blue dental chair" width="1600" height="900" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
       <ul class="facts">
         <li>South Dublin, North Dublin and City Centre</li>
         <li>Prices from published Dublin clinic price lists</li>
@@ -982,7 +983,7 @@ const cork: PageDef = {
       <p class="lede">Typical Cork prices for implants, composite bonding, Invisalign and veneers, what a quote usually includes, and how Med 2 tax relief applies across Cork City and County.</p>
       <nav class="jump" aria-label="On this page"><a href="#estimate">Estimate your cost</a><a href="#med2">Med 2 tax relief</a><a href="#faq">Common questions</a></nav>
     </div>
-    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/consultation-room.jpg" alt="A calm, sunlit dental consultation room" width="1280" height="720" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
+    <aside class="glance"><figure class="hero-figure hero-figure--small"><img src="${p}images/consultation-room.jpg" alt="A bright, modern dental treatment room with a blue dental chair" width="1600" height="900" fetchpriority="high"></figure><p class="glance-title">At a glance</p>
       <ul class="facts">
         <li>Cork City and County</li>
         <li>Prices from published Cork clinic price lists</li>
