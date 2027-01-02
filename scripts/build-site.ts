@@ -159,7 +159,7 @@ ${page.body(p)}
           </ul>
         </div>
       </div>
-      <p class="footer-small photo-credits">Photographs: dental treatment room by USDA (Wikimedia Commons, public domain); dentist explaining an X-ray by <a href="https://www.flickr.com/photos/dental-photos/50723306198/" rel="noopener">Authority Dental</a> (Flickr, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>). Cropped.</p>
+      <p class="footer-small photo-credits">Photographs: dental treatment room by USDA (Wikimedia Commons, public domain); dentist explaining an X-ray by <a href="https://www.flickr.com/photos/dental-photos/50723306198/" rel="noopener">Authority Dental</a> (Flickr, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>); dentist and patient consultation photos by <a href="https://www.pexels.com/@olly/" rel="noopener">Andrea Piacquadio</a> (<a href="https://www.pexels.com/photo/3884103/" rel="noopener">Pexels</a>, <a href="https://www.pexels.com/license/" rel="noopener">Pexels License</a>). Cropped.</p>
       <p class="footer-small">General information only, not dental, medical or tax advice. Prices are typical ranges from published Irish clinic price lists (${updated}); your clinic gives you its own written quote after an examination. We do not arrange treatment abroad. © 2027 DentalQuotes.ie</p>
     </div>
   </footer>
@@ -433,15 +433,27 @@ const home: PageDef = {
 ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teeth. You get the typical Irish price range, what Med 2 relief could take off where it applies, and an illustrative monthly figure. Nothing you enter here is sent anywhere.")}
 <section class="section convert" id="next-step">
   <div class="wrap">
-    <div class="section-head convert-head">
-      <p class="eyebrow">Next step</p>
-      <h2>Two clear ways to get a fair local price</h2>
-      <p class="lede">People overpay when a treatment plan is vague: the headline figure leaves out the scan, the crown, or the retainer, and the extras appear later. An itemised written quote from one reputable local clinic is the simplest way to see the real total before you commit.</p>
+    <div class="section-head convert-head convert-head--photo">
+      <div class="convert-head-copy">
+        <p class="eyebrow">Next step</p>
+        <h2>Two clear ways to get a fair local price</h2>
+        <p class="lede">People overpay when a treatment plan is vague: the headline figure leaves out the scan, the crown, or the retainer, and the extras appear later. An itemised written quote from one reputable local clinic is the simplest way to see the real total before you commit.</p>
+      </div>
+      <figure class="convert-photo">
+        <picture><source srcset="${p}images/dentist-patient-consultation.webp" type="image/webp"><img src="${p}images/dentist-patient-consultation.jpg" alt="A dentist talking with a smiling patient seated in the dental chair during a consultation" width="1400" height="1005" loading="lazy"></picture>
+        <figcaption>A good consultation is a conversation: ask what the written quote includes before you commit.</figcaption>
+      </figure>
     </div>
     <div class="vetting" id="vetting-standards">
       <p class="eyebrow">Who we work with</p>
       <h3>Who we put you in touch with: our clinic vetting standards</h3>
-      <p class="vetting-intro">When you request a quote, we only reach out to independent Irish private practices that meet clear registration and pricing standards.</p>
+      <div class="vetting-top">
+        <p class="vetting-intro">When you request a quote, we only reach out to independent Irish private practices that meet clear registration and pricing standards.</p>
+        <figure class="vetting-photo">
+          <picture><source srcset="${p}images/dentist-tablet-consultation.webp" type="image/webp"><img src="${p}images/dentist-tablet-consultation.jpg" alt="A dentist showing a patient her treatment details on a tablet while the patient looks on" width="1400" height="934" loading="lazy"></picture>
+          <figcaption>Your treatment plan, explained clearly and in writing.</figcaption>
+        </figure>
+      </div>
       <ul class="vetting-grid" style="list-style:none;padding-left:0">
         <li class="vetting-badge">
           <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
