@@ -593,3 +593,15 @@ td { font-size: 0.93rem; line-height: 1.5; }
   .convert-photo img { aspect-ratio: 3 / 2; }
   .vetting-top { grid-template-columns: 1fr; gap: 0.9rem; }
 }
+
+/* Compact fit row and relocated coverage */
+.fit-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0 0 1.2rem; }
+.fit-row .fit-card { padding: 0.85rem 1rem; }
+.fit-row .fit-card h3 { font-size: 1.02rem; margin: 0 0 0.3rem; }
+.fit-row .fit-card p { font-size: 0.92rem; line-height: 1.45; }
+.fit-row .fit-yes { border-left: 4px solid #0f6b66; }
+.fit-row .fit-no { border-left: 4px solid #9aa8b8; }
+.compare { margin-top: 0; }
+.coverage-section .coverage { margin: 0; }
+.sources-strip { margin-bottom: 1.2rem; }
+@media (max-width: 800px) { .fit-row { grid-template-columns: 1fr; } }

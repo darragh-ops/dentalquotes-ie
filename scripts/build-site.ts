@@ -313,9 +313,9 @@ const extIcon = `<svg class="src-ext" viewBox="0 0 16 16" width="12" height="12"
 
 function whatHappensNext(): string {
   const steps: [string, string][] = [
-    ["We review your treatment and county (within 24 hours)", "We check what treatment you are pricing and which local private practices handle it."],
-    ["We match one Dental Council registered clinic", "We confirm availability with one reputable local clinic that provides itemised written plans and Form Med 2 receipts."],
-    ["You get one transparent quote, zero spam", "One clinic reaches out with clear consultation and treatment pricing. No call centres and no pressure."],
+    ["We review your request within 24 hours", "We check your treatment and which local practices provide it."],
+    ["We match one Dental Council registered clinic", "We confirm one reputable local clinic has availability for you."],
+    ["You get one written quote", "That clinic contacts you with clear pricing. No call centres, no pressure."],
   ];
   return `<div class="happen" id="what-happens-next">
       <p class="eyebrow">What happens after you submit</p>
@@ -328,16 +328,18 @@ function whatHappensNext(): string {
 
 function officialSources(): string {
   const links: [string, string][] = [
-    ["https://www.dentalcouncil.ie/about-us/dental-registers", "Dental Council of Ireland: official registers"],
+    ["https://www.dentalcouncil.ie/about-us/dental-registers", "Dental Council of Ireland Register: check a dentist"],
     ["https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/documents/med2.pdf", "Revenue: Form Med 2 for dental expenses (PDF)"],
     ["https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/index.aspx", "Revenue: tax relief on health expenses"],
     ["https://www.citizensinformation.ie/en/money-and-tax/tax/income-tax-credits-and-reliefs/taxation-and-medical-expenses/", "Citizens Information: tax relief on medical and dental expenses"],
+    ["https://dentist.ie/find-a-dentist/", "Irish Dental Association: find a dentist"],
+    ["https://www2.hse.ie/services/primary-care-centres/wicklow-town-primary-care/departments-services/dental-services-medical-card-holders/", "HSE: public dental services"],
   ];
   return `<div class="sources-strip" id="official-sources">
       <div class="sources-head">
         <p class="eyebrow">Primary sources</p>
         <h3>Verified against official Irish sources</h3>
-        <p>Registration and Med 2 tax relief information on this site is checked against the official pages below. Each link opens in a new tab.</p>
+        <p>Check any dentist, and the Med 2 tax relief rules, yourself. Each link opens in a new tab.</p>
       </div>
       <ul class="source-pills">
         ${links.map(([href, label]) => `<li><a href="${href}" target="_blank" rel="noopener noreferrer">${label}${extIcon}</a></li>`).join("\n        ")}
@@ -437,7 +439,7 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
       <div class="convert-head-copy">
         <p class="eyebrow">Next step</p>
         <h2>Two clear ways to get a fair local price</h2>
-        <p class="lede">People overpay when a treatment plan is vague: the headline figure leaves out the scan, the crown, or the retainer, and the extras appear later. An itemised written quote from one reputable local clinic is the simplest way to see the real total before you commit.</p>
+        <p class="lede">Vague treatment plans hide extras like scans, crowns and retainers. An itemised written quote shows the real total before you commit.</p>
       </div>
       <figure class="convert-photo">
         <picture><source srcset="${p}images/dentist-patient-consultation.webp" type="image/webp"><img src="${p}images/dentist-patient-consultation.jpg" alt="A dentist talking with a smiling patient seated in the dental chair during a consultation" width="1400" height="1005" loading="lazy"></picture>
@@ -448,7 +450,7 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
       <p class="eyebrow">Who we work with</p>
       <h3>Who we put you in touch with: our clinic vetting standards</h3>
       <div class="vetting-top">
-        <p class="vetting-intro">When you request a quote, we only reach out to independent Irish private practices that meet clear registration and pricing standards.</p>
+        <p class="vetting-intro">We only reach out to Irish private practices that meet these standards.</p>
         <figure class="vetting-photo">
           <picture><source srcset="${p}images/dentist-tablet-consultation.webp" type="image/webp"><img src="${p}images/dentist-tablet-consultation.jpg" alt="A dentist showing a patient her treatment details on a tablet while the patient looks on" width="1400" height="934" loading="lazy"></picture>
           <figcaption>Your treatment plan, explained clearly and in writing.</figcaption>
@@ -457,79 +459,73 @@ ${estimator("bonding", "Estimate your cost", "Pick a treatment and how many teet
       <ul class="vetting-grid" style="list-style:none;padding-left:0">
         <li class="vetting-badge">
           <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
-          <div><strong>Dental Council of Ireland Register</strong><p>Every clinic we introduce is checked against the official Dental Council register.</p></div>
+          <div><strong>Dental Council of Ireland Register</strong><p>Every dentist is checked against the official Dental Council register.</p></div>
         </li>
         <li class="vetting-badge">
           <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg></span>
-          <div><strong>Revenue Form Med 2 Receipts</strong><p>Practices that issue signed Form Med 2 receipts so you can claim 20% tax relief on qualifying treatments.</p></div>
+          <div><strong>Revenue Form Med 2 Receipts</strong><p>Clinics that issue signed Med 2 receipts for 20% tax relief.</p></div>
         </li>
         <li class="vetting-badge">
           <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V6l8-3 8 3v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg></span>
-          <div><strong>Established Irish Private Clinics</strong><p>Vetted local practices across Ireland, never overseas brokers or call centres.</p></div>
+          <div><strong>Established Irish Private Clinics</strong><p>Established local Irish practices, never overseas brokers.</p></div>
         </li>
         <li class="vetting-badge">
           <span class="vetting-icon"><svg viewBox="0 0 24 24" width="20" height="20" style="width:20px;height:20px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10l1.2 1.2 2-2.2M13.5 10.2H16M8.5 15l1.2 1.2 2-2.2M13.5 15.2H16"/></svg></span>
-          <div><strong>Itemised Written Quotes Upfront</strong><p>Clear breakdown of consultation, lab, and treatment fees before you commit to any work.</p></div>
+          <div><strong>Itemised Written Quotes Upfront</strong><p>Consultation, lab and treatment fees set out in writing first.</p></div>
         </li>
       </ul>
       <p class="vetting-note">Independent Irish dental pricing guide and clinic matching service. Not affiliated with the Dental Council of Ireland or Revenue.</p>
     </div>
-    <div class="trust-grid">
-      <div class="trust-card">
-        <h3>Why a local introduction helps</h3>
-        <p>We put you in touch with one Dental Council registered clinic in your area, so you can compare an upfront, itemised written quote, including Form Med 2 tax relief where it applies, before sitting in the chair.</p>
-      </div>
-      <div class="trust-card trust-card--note">
+    ${officialSources()}
+    <div class="fit-row" id="who-this-is-for">
+      <div class="fit-card trust-card--note">
         <h3>Why timing matters</h3>
-        <p>Reputable Irish private clinics often have 3 to 6 week waitlists for implant, bonding, or orthodontic consultations. Getting an itemised written plan early lets you compare fair local pricing and confirm Form Med 2 (20% tax relief) eligibility before committing.</p>
+        <p>Popular private clinics often have 3 to 6 week consultation waitlists, so start early.</p>
       </div>
-    </div>
-    <div class="fit-grid">
       <div class="fit-card fit-yes">
         <h3>Who this is for</h3>
-        <p>Patients in Ireland planning dental implants, composite bonding, veneers, Invisalign, or crowns who want a clear, itemised written quote from one reputable local clinic.</p>
+        <p>Irish patients planning implants, bonding, veneers, aligners or crowns who want one clear written quote.</p>
       </div>
       <div class="fit-card fit-no">
         <h3>Who this is not for</h3>
-        <p>Same-day dental emergencies or toothaches (phone your nearest local dentist directly), or bargain overseas dental-tourism packages.</p>
+        <p>Same-day dental emergencies (phone your own dentist), or overseas dental tourism packages.</p>
       </div>
     </div>
-    ${whatHappensNext()}
-    ${officialSources()}
-    ${coveragePanel(p)}
     <div class="compare" id="why-not-one-clinic">
       <p class="eyebrow">The DentalQuotes.ie advantage</p>
-      <h2>Why not just ring one clinic directly? How we get you a better local price without sacrificing quality</h2>
-      <p class="compare-intro">For the exact same implant, crown, or composite bonding in Ireland, two Dental Council registered clinics in the same county routinely quote €800 to €2,500 apart. Here is how using DentalQuotes.ie puts you in a stronger position.</p>
+      <h2>Why not just ring one clinic directly?</h2>
+      <p class="compare-intro">For the same implant, crown or bonding, clinics in one county can quote €800 to €2,500 apart.</p>
       <div class="compare-grid">
         <div class="compare-col compare-col--direct">
           <h3>Going straight to one clinic</h3>
           <ul>
-            <li>You only see one clinic's price list, with no benchmark to tell if it is €1,500 above fair local rates.</li>
-            <li>You often pay €60 to €120 per consultation at multiple practices just to get written treatment plans.</li>
-            <li>Extras like 3D scans, abutments, temporary crowns, or retainers are often quoted only after you sit in the chair.</li>
-            <li>You have to ask clinic by clinic about payment plans and Revenue Form Med 2 (20% tax relief) eligibility.</li>
+            <li>You see one price list, with no benchmark for a fair local rate.</li>
+            <li>Written plans often mean paying €60 to €120 per consultation.</li>
+            <li>Scans, abutments or retainers are often added only after you sit down.</li>
+            <li>You must ask each clinic yourself about payment plans and Med 2 relief.</li>
           </ul>
         </div>
         <div class="compare-col compare-col--us">
           <h3>Using DentalQuotes.ie <span class="compare-free">(free)</span></h3>
           <ul>
-            <li><strong>Best local price, same Irish clinical standards:</strong> We only introduce vetted, Dental Council registered Irish clinics, never cut-price shortcuts or overseas brokers.</li>
-            <li><strong>Benchmarked upfront:</strong> Clinics know you are comparing against transparent 2027 Irish market prices, so they put their clearest, most competitive itemised plan forward from day one.</li>
-            <li><strong>No wasted consultation fees:</strong> We flag local practices offering complimentary or low-cost initial consultations, 0% payment plans, and signed Form Med 2 receipts before you book.</li>
-            <li><strong>One matched local clinic, zero spam:</strong> Your details go to one reputable clinic in your county, never a call centre.</li>
+            <li><strong>Best local price, same quality:</strong> Only vetted Irish clinics, never cut-price shortcuts.</li>
+            <li><strong>Benchmarked upfront:</strong> Clinics know you are comparing 2027 Irish market prices.</li>
+            <li><strong>Fewer wasted fees:</strong> We flag free consultations, payment plans and Med 2 receipts before you book.</li>
+            <li><strong>One local match:</strong> Your details go to a single clinic, never a call centre.</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="choice-heads">
-      <p><strong>If you want a written quote:</strong> get matched with one reputable local clinic, with clear pricing so you don&rsquo;t overpay.</p>
-      <p><strong>If you are still researching:</strong> get the free 5-mistakes PDF unlocked instantly with just your email. No phone number is needed for the guide.</p>
-    </div>
+    ${whatHappensNext()}
   </div>
 </section>
 ${quiz(p)}
 ${guideCard(p, "/")}
+<section class="section coverage-section" id="coverage">
+  <div class="wrap">
+    ${coveragePanel(p)}
+  </div>
+</section>
 <section class="section" id="price-table">
   <div class="wrap">
     <p class="eyebrow">2027 price table</p>
